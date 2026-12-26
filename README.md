@@ -1,2 +1,17 @@
-# professional-report-writing
-Professional Report Writing - NGO report, case study, presentation and staff submission system
+# Professional Report Writing
+
+সুশীলনের কাজের জন্য তৈরি internal reporting system — মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর।
+
+## কী কী আছে
+
+- **রিপোর্ট** — স্ট্যান্ডার্ড NGO কাঠামোতে AI দিয়ে পেশাদার রিপোর্ট (বাংলা/English, active voice)
+- **কেস স্টাডি** — স্ট্যান্ডার্ড কাঠামোতে কেস স্টাডি
+- **প্রেজেন্টেশন** — আপলোড করা ডকুমেন্ট পড়ে AI নিজে স্লাইড, রং ও ছবি সাজায়
+- **স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট** — ১২ সেকশনের নির্দিষ্ট কাঠামো
+- PDF / Word / PowerPoint ডাউনলোড
+- স্টাফ জমা: মাসিক, সাপ্তাহিক, বার্ষিক, মাঠ পরিদর্শন রিপোর্ট ও কেস স্টাডি — জমা সরাসরি Google Sheet ও Google Drive-এ সংরক্ষিত হয়
+- সাইটের ভাষা: বাংলা / English
+
+## Live site
+
+Live ওয়েবসাইটটি আলাদাভাবে hosted, যাতে স্টাফ জমা, Google Sheet সংযোগ ও AI generation নিরাপদে চলতে পারে। এই repository-তে প্রকল্পের তথ্য ও ডকুমেন্টেশন রাখা হয়।
