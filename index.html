@@ -112,7 +112,7 @@ footer b{color:#fff}
 .filelist .fname{flex:1;word-break:break-all}
 .filelist .fsize{color:var(--muted);white-space:nowrap}
 .filelist button{background:#b3261e;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px}
-.aimsg{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.aimsg{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:15px;display:none;white-space:pre-wrap;word-break:break-word}
 .aimsg.err{display:block;background:#fdecea;border:1px solid #f2b8b5;color:#7a1a16}
 .aimsg.ok{display:block;background:#e6f4ea;border:1px solid #a8dab5;color:#14532d}
 .aimsg.info{display:block;background:#fff7e0;border:1px solid #ecd28a;color:#6b5410}
@@ -445,6 +445,7 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
       <input type="password" id="geminiKeyInput" placeholder="আপনার Gemini API key এখানে বসান" autocomplete="off">
       <div class="actions">
         <button class="btn green" onclick="saveGeminiKey()" data-bn="key সংরক্ষণ করুন" data-en="Save key">key সংরক্ষণ করুন</button>
+        <button class="btn gold" id="verifyKeyBtn" onclick="verifyGeminiKey()" data-bn="🔑 কী যাচাই করুন" data-en="🔑 Verify key">🔑 কী যাচাই করুন</button>
         <button class="btn" onclick="deleteGeminiKey()" data-bn="key মুছুন" data-en="Delete key">key মুছুন</button>
       </div>
       <div class="aimsg" id="keyMsg"></div>
@@ -927,6 +928,86 @@ function aiPrompt(kind){
 var AI_PREVIEW={report:'reportPreview',case:'casePreview',presentation:'presentationPreview',training:'trainingPreview'};
 var AI_TITLES={report:'রিপোর্ট',case:'কেস স্টাডি',presentation:'প্রেজেন্টেশন',training:'স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'};
 
+
+/* --- Gemini call with Bangla error reporting + model fallback --- */
+var GEMINI_MODELS=['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-2.5-flash'];
+function googleErrorParts(status,data){
+  var e=(data&&data.error)||{};
+  return {http:status, status:e.status||'', message:e.message||''};
+}
+function isModelError(g){
+  var m=(g.message||'').toLowerCase();
+  return g.http===404 || m.indexOf('not found')>=0 || m.indexOf('not supported')>=0
+      || m.indexOf('is not available')>=0 || (m.indexOf('model')>=0 && m.indexOf('not')>=0);
+}
+function banglaGoogleError(g){
+  var m=(g.message||'').toLowerCase(), head;
+  if(m.indexOf('api key not valid')>=0 || m.indexOf('api_key_invalid')>=0 || (g.http===400 && m.indexOf('key')>=0)){
+    head='❌ API key-টি Google গ্রহণ করছে না — key ভুল, অসম্পূর্ণ কপি হয়েছে, অথবা মুছে ফেলা হয়েছে। সেটিংসে গিয়ে key আবার ঠিকমতো কপি করে বসান, তারপর "কী যাচাই করুন" চাপুন।';
+  } else if(g.http===429 || g.status==='RESOURCE_EXHAUSTED' || m.indexOf('quota')>=0 || m.indexOf('rate limit')>=0){
+    head='❌ আজকের ফ্রি ব্যবহারের সীমা (quota) শেষ হয়ে গেছে, অথবা খুব তাড়াতাড়ি অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে, অথবা আগামীকাল আবার চেষ্টা করুন।';
+  } else if(isModelError(g)){
+    head='❌ এই AI মডেলটি এখন পাওয়া যাচ্ছে না। অন্য মডেল দিয়ে চেষ্টা করেও হয়নি — কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+  } else if(g.http===403 || g.status==='PERMISSION_DENIED'){
+    head='❌ এই API key দিয়ে এই সেবা ব্যবহারের অনুমতি নেই। aistudio.google.com থেকে নতুন ফ্রি key তৈরি করে সেটিংসে বসান।';
+  } else if(g.http===400 && (m.indexOf('file')>=0 || m.indexOf('mime')>=0 || m.indexOf('media')>=0 || m.indexOf('inline')>=0 || m.indexOf('too large')>=0 || m.indexOf('size')>=0)){
+    head='❌ আপলোড করা ফাইলের ধরন বা আকার Google গ্রহণ করছে না। ফাইল ছোট করে, অথবা PDF করে আবার চেষ্টা করুন।';
+  } else if(g.http===400){
+    head='❌ পাঠানো তথ্য/ফাইলে সমস্যা আছে বলে Google গ্রহণ করেনি। ফাইল বা লেখা বদলে আবার চেষ্টা করুন।';
+  } else if(g.http>=500){
+    head='❌ Google-এর সার্ভারে এখন সমস্যা/ব্যস্ততা আছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+  } else {
+    head='❌ AI তৈরি করা যায়নি। নিচের আসল কারণ দেখে ঠিক করে আবার চেষ্টা করুন।';
+  }
+  var detail='(HTTP '+g.http+(g.status?', '+g.status:'')+(g.message?': '+g.message:'')+')';
+  return head+'\n'+detail;
+}
+async function callGemini(key, parts){
+  var lastErr=null;
+  for(var i=0;i<GEMINI_MODELS.length;i++){
+    var model=GEMINI_MODELS[i], res, data=null;
+    try{
+      res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{parts:parts}]})
+      });
+    }catch(netErr){
+      return {ok:false, errorText:'❌ Google-এর সঙ্গে সংযোগ করা যায়নি — ইন্টারনেট সংযোগ দেখুন, তারপর আবার চেষ্টা করুন।\n('+(netErr&&netErr.message?netErr.message:netErr)+')'};
+    }
+    try{ data=await res.json(); }catch(e){ data=null; }
+    if(res.ok) return {ok:true, data:data, model:model};
+    var g=googleErrorParts(res.status,data);
+    lastErr={ok:false, errorText:banglaGoogleError(g), http:g.http};
+    if(isModelError(g) && i<GEMINI_MODELS.length-1) continue; /* try next model */
+    return lastErr; /* invalid key / quota / others: no retry */
+  }
+  return lastErr||{ok:false, errorText:'❌ AI তৈরি করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।'};
+}
+async function verifyGeminiKey(){
+  var inp=document.getElementById('geminiKeyInput');
+  var key=((inp&&inp.value)||'').replace(/\s+/g,'') || getGeminiKey();
+  if(!key){ showKeyMsg(false,'আগে API key বসান, তারপর "কী যাচাই করুন" চাপুন।'); return; }
+  var btn=document.getElementById('verifyKeyBtn');
+  var old=btn?btn.textContent:'';
+  if(btn){ btn.disabled=true; btn.textContent='যাচাই হচ্ছে...'; }
+  showKeyMsg(true,'🔎 key যাচাই হচ্ছে... Google-এ ছোট্ট একটি পরীক্ষা পাঠানো হচ্ছে।');
+  try{
+    var r=await callGemini(key,[{text:'শুধু লিখো: ঠিক আছে'}]);
+    if(r.ok){
+      var out='';
+      try{ out=((r.data.candidates[0].content.parts)||[]).map(function(p){return p.text||'';}).join('').trim(); }catch(e){}
+      showKeyMsg(true,'✅ API key ঠিক আছে, কাজ করছে।'+(out?' Google উত্তর দিয়েছে: "'+out+'"':'')+' (মডেল: '+r.model+')\nএবার রিপোর্ট / কেস স্টাডি / প্রেজেন্টেশন / ট্রেনিং রিপোর্টে ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপুন।');
+    } else {
+      showKeyMsg(false,r.errorText);
+    }
+  }catch(err){
+    showKeyMsg(false,'❌ key যাচাই করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।\n('+(err&&err.message?err.message:err)+')');
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent=old; }
+  }
+}
+
 async function generateAI(kind){
   var key=getGeminiKey();
   if(!key){
@@ -971,18 +1052,12 @@ async function generateAI(kind){
         parts.push({text:'আপলোড করা ফাইলের নাম: '+f.name+' (এই ধরনের ফাইল AI সরাসরি পড়তে পারে না)'});
       }
     }
-    var res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({contents:[{parts:parts}]})
-    });
-    var data=null;
-    try{ data=await res.json(); }catch(e){ data=null; }
-    if(!res.ok){
-      var gmsg=(data&&data.error&&data.error.message)?data.error.message:('HTTP '+res.status);
-      showAiMsg(kind,'err','AI তৈরি করা যায়নি। Google-এর বার্তা: '+gmsg+' — API key ঠিক আছে কিনা সেটিংসে দেখুন, অথবা কিছুক্ষণ পরে আবার চেষ্টা করুন।');
+    var r=await callGemini(key, parts);
+    if(!r.ok){
+      showAiMsg(kind,'err',r.errorText);
       return;
     }
+    var data=r.data;
     var out='';
     try{
       var cand=data.candidates&&data.candidates[0];
@@ -990,7 +1065,16 @@ async function generateAI(kind){
       out=cparts.map(function(p){return p.text||'';}).join('\n').trim();
     }catch(e){ out=''; }
     if(!out){
-      showAiMsg(kind,'err','AI কোনো লেখা ফেরত দেয়নি। তথ্য/ফাইল বদলে আবার চেষ্টা করুন।');
+      var blockReason=(data&&data.promptFeedback&&data.promptFeedback.blockReason)||'';
+      var finishReason='';
+      try{ finishReason=(data.candidates&&data.candidates[0]&&data.candidates[0].finishReason)||''; }catch(e){}
+      if(blockReason){
+        showAiMsg(kind,'err','❌ Google এই তথ্য/ফাইল থেকে লেখা তৈরি করতে রাজি হয়নি (নিরাপত্তা কারণে আটকে দিয়েছে: '+blockReason+')। তথ্য/ফাইল বদলে আবার চেষ্টা করুন।');
+      } else if(finishReason && finishReason!=='STOP'){
+        showAiMsg(kind,'err','❌ AI মাঝপথে থেমে গেছে (কারণ: '+finishReason+')। ফাইল ছোট করে বা তথ্য কমিয়ে আবার চেষ্টা করুন।');
+      } else {
+        showAiMsg(kind,'err','❌ AI কোনো লেখা ফেরত দেয়নি। তথ্য/ফাইল বদলে আবার চেষ্টা করুন।');
+      }
       return;
     }
     var box=document.getElementById(AI_PREVIEW[kind]);
@@ -1005,7 +1089,7 @@ async function generateAI(kind){
     showAiMsg(kind,'ok',done);
     box.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){
-    showAiMsg(kind,'err','AI তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। ('+(err&&err.message?err.message:err)+')');
+    showAiMsg(kind,'err','❌ AI তৈরি করা যায়নি — ফাইল পড়তে বা সংযোগে সমস্যা হয়েছে। ইন্টারনেট সংযোগ দেখুন, ফাইল আবার বেছে নিন, তারপর আবার চেষ্টা করুন।\n('+(err&&err.message?err.message:err)+')');
   }finally{
     if(btn){ btn.disabled=false; btn.textContent=oldText; }
   }
