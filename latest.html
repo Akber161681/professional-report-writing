@@ -821,8 +821,8 @@ function downloadPptx(){
 }
 
 /*PPTX-START*/
-function xmlEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function hex6(c){return String(c||'#0b5136').replace('#','').toUpperCase();}
+function xmlEsc(s){return String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/([\uD800-\uDBFF][\uDC00-\uDFFF])|[\uD800-\uDFFF]/g,function(m,p1){return p1||'';}).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function hex6(c){var h=String(c||'').replace('#','').trim().toUpperCase();if(/^[0-9A-F]{3}$/.test(h))h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return /^[0-9A-F]{6}$/.test(h)?h:'0B5136';}
 var CRC_TABLE=null;
 function crc32(bytes){
   if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}
@@ -866,7 +866,7 @@ function pptxTextBox(id,name,x,y,cx,cy,paras){
         +'<a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:rPr>'
         +'<a:t>'+xmlEsc(r.t)+'</a:t></a:r>';
     }).join('');
-    return '<a:p><a:pPr algn="'+(p.algn||'l')+'" spcAft="'+(p.spcAft||600)+'">'
+    return '<a:p><a:pPr algn="'+(p.algn||'l')+'"><a:spcAft><a:spcPts val="'+(p.spcAft||600)+'"/></a:spcAft>'
       +(p.bullet?'<a:buClr><a:srgbClr val="'+hex6(p.bulletColor||'#c9a227')+'"/></a:buClr><a:buChar char="•"/>':'<a:buNone/>')
       +'</a:pPr>'+runs+'</a:p>';
   }).join('');
@@ -929,6 +929,7 @@ function buildPptx(deck){
       +'<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>'
       +'<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>'
       +'<Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>'
+      +'<Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>'
       +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
       +'<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
       +'</Types>'},
@@ -937,10 +938,12 @@ function buildPptx(deck){
       +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
       +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
       +'</Relationships>'},
-    {name:'docProps/core.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">'
-      +'<dc:title>'+xmlEsc(deck.title)+'</dc:title><dc:creator>মোঃ আকবর হোসেন</dc:creator></cp:coreProperties>'},
+    {name:'docProps/core.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+      +'<dc:title>'+xmlEsc(deck.title)+'</dc:title><dc:creator>মোঃ আকবর হোসেন</dc:creator><cp:lastModifiedBy>মোঃ আকবর হোসেন</cp:lastModifiedBy><cp:revision>1</cp:revision>'
+      +'<dcterms:created xsi:type="dcterms:W3CDTF">'+new Date().toISOString().replace(/\.\d+Z$/,'Z')+'</dcterms:created>'
+      +'<dcterms:modified xsi:type="dcterms:W3CDTF">'+new Date().toISOString().replace(/\.\d+Z$/,'Z')+'</dcterms:modified></cp:coreProperties>'},
     {name:'docProps/app.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-      +'<Application>Professional Report Writing</Application><Slides>'+n+'</Slides></Properties>'},
+      +'<Application>Professional Report Writing</Application><PresentationFormat>On-screen Show (16:9)</PresentationFormat><Paragraphs>0</Paragraphs><Slides>'+n+'</Slides><Notes>0</Notes><HiddenSlides>0</HiddenSlides><MMClips>0</MMClips><ScaleCrop>false</ScaleCrop><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>16.0000</AppVersion></Properties>'},
     {name:'ppt/presentation.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
       +'<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
       +'<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>'
@@ -952,9 +955,11 @@ function buildPptx(deck){
       +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>'
       +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>'
       +'<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps" Target="viewProps.xml"/>'
+      +'<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>'
       +presRels+'</Relationships>'},
     {name:'ppt/presProps.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:showPr showNarration="1"/></p:presentationPr>'},
-    {name:'ppt/viewProps.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" lastView="sldView"><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:slideViewPr><p:cSldViewPr><p:cViewPr varScale="1"><p:scale><a:sx n="100" d="100"/><a:sy n="100" d="100"/></p:scale><p:origin x="0" y="0"/></p:cViewPr><p:guideLst><p:guide orient="horz" pos="2160"/><p:guide pos="2880"/></p:guideLst></p:cSldViewPr></p:slideViewPr></p:viewPr>'},
+    {name:'ppt/viewProps.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" lastView="sldView"><p:slideViewPr><p:cSldViewPr><p:cViewPr varScale="1"><p:scale><a:sx n="100" d="100"/><a:sy n="100" d="100"/></p:scale><p:origin x="0" y="0"/></p:cViewPr><p:guideLst><p:guide orient="horz" pos="2160"/><p:guide pos="2880"/></p:guideLst></p:cSldViewPr></p:slideViewPr></p:viewPr>'},
+    {name:'ppt/tableStyles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>'},
     {name:'ppt/theme/theme1.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
       +'<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Shushilan"><a:themeElements>'
       +'<a:clrScheme name="Shushilan"><a:dk1><a:srgbClr val="17251E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>'
@@ -963,8 +968,8 @@ function buildPptx(deck){
       +'<a:accent3><a:srgbClr val="0E7A52"/></a:accent3><a:accent4><a:srgbClr val="5C6F65"/></a:accent4>'
       +'<a:accent5><a:srgbClr val="E6C65A"/></a:accent5><a:accent6><a:srgbClr val="B3261E"/></a:accent6>'
       +'<a:hlink><a:srgbClr val="0A5C3F"/></a:hlink><a:folHlink><a:srgbClr val="063D2A"/></a:folHlink></a:clrScheme>'
-      +'<a:fontScheme name="Shushilan"><a:majorFont><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:majorFont>'
-      +'<a:minorFont><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:minorFont></a:fontScheme>'
+      +'<a:fontScheme name="Shushilan"><a:majorFont><a:latin typeface="Noto Sans Bengali"/><a:ea typeface=""/><a:cs typeface="Noto Sans Bengali"/><a:font script="Beng" typeface="Noto Sans Bengali"/></a:majorFont>'
+      +'<a:minorFont><a:latin typeface="Noto Sans Bengali"/><a:ea typeface=""/><a:cs typeface="Noto Sans Bengali"/><a:font script="Beng" typeface="Noto Sans Bengali"/></a:minorFont></a:fontScheme>'
       +'<a:fmtScheme name="Shushilan"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>'
       +'<a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>'
       +'<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>'
