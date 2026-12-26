@@ -159,6 +159,13 @@ input,textarea,select,button{font-family:inherit}
 .fontpick select{width:auto;min-width:220px;flex:1;background:#fff}
 .fontpick .fontpreview{flex-basis:100%;font-size:19px;color:var(--green);line-height:1.6}
 select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px solid var(--gold);background:#fff8e1;font-weight:700;color:var(--green);cursor:pointer}
+
+/* --- Owner-only visibility: Settings/key hidden from normal visitors --- */
+[data-owner-only]{display:none!important}
+body.prw-owner button[data-owner-only]{display:inline-block!important}
+body.prw-owner section[data-owner-only].active{display:block!important}
+body.prw-owner div[data-owner-only]{display:block!important}
+body:not(.prw-owner) .keynotice{display:none!important}
 @media print{body{background:#fff}header.top,footer{display:none}}
 </style>
 </head>
@@ -183,7 +190,7 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
     <button data-view="training" data-bn="স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট" data-en="Staff Development Training Report">স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট</button>
     <button data-view="staff" data-bn="স্টাফ কর্নার (জমা)" data-en="Staff Corner (Submit)">স্টাফ কর্নার (জমা)</button>
     <button data-view="about" data-bn="About / Developer" data-en="About / Developer">About / Developer</button>
-    <button data-view="settings" data-bn="⚙️ সেটিংস" data-en="⚙️ Settings">⚙️ সেটিংস</button>
+    <button data-owner-only data-view="settings" data-bn="⚙️ সেটিংস" data-en="⚙️ Settings">⚙️ সেটিংস</button>
   </nav>
 </header>
 <main>
@@ -223,7 +230,7 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
       <div>
         <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)" data-en="Standard Structure (10 sections)">স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)</h3>
         <ol class="structure" id="reportStructure"></ol>
-        <div class="note" data-bn="ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write information and press "Generate with AI" — AI will analyse and prepare the full report (active voice, Bangla/English). First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
+        <div data-owner-only class="note" data-bn="ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write information and press "Generate with AI" — AI will analyse and prepare the full report (active voice, Bangla/English). First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
       </div>
       <div class="gen-form">
         <label class="f" data-bn="রিপোর্টের শিরোনাম" data-en="Report Title">রিপোর্টের শিরোনাম</label>
@@ -274,7 +281,7 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
       <div>
         <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)" data-en="Standard Structure (9 sections)">স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)</h3>
         <ol class="structure" id="caseStructure"></ol>
-        <div class="note" data-bn="ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write the story and press "Generate with AI". First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
+        <div data-owner-only class="note" data-bn="ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write the story and press "Generate with AI". First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
       </div>
       <div class="gen-form">
         <label class="f" data-bn="কেস স্টাডির শিরোনাম" data-en="Case Study Title">কেস স্টাডির শিরোনাম</label>
@@ -320,7 +327,7 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
     <p class="sub" data-bn="ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।" data-en="Upload a document and AI analyses it to decide how many slides are needed, what goes on each slide, and which colours and images fit best.">ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।</p>
     <div class="gen-hint"><span data-bn="১) ফাইল আপলোড করুন অথবা তথ্য লিখুন" data-en="1) Upload a file or write the information">১) ফাইল আপলোড করুন অথবা তথ্য লিখুন</span> &nbsp;➜&nbsp; <span data-bn="২) 🤖 AI দিয়ে তৈরি করুন চাপুন" data-en="2) Press 🤖 Generate with AI">২) 🤖 AI দিয়ে তৈরি করুন চাপুন</span> &nbsp;➜&nbsp; <span data-bn="৩) ডাউনলোড করুন" data-en="3) Download">৩) ডাউনলোড করুন</span></div>
     <div class="keynotice"><span data-bn="⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান" data-en="⚠️ To generate with AI, first add your Gemini API key in Settings">⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান</span><button type="button" class="btn green" onclick="showView('settings')" data-bn="⚙️ সেটিংসে যান" data-en="⚙️ Go to Settings">⚙️ সেটিংসে যান</button></div>
-        <div class="note gold" data-bn="ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files and press "Generate with AI" — AI analyses the document and prepares the full slide-by-slide presentation with colours and image suggestions. First add your free Gemini API key in Settings.">ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
+        <div data-owner-only class="note gold" data-bn="ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files and press "Generate with AI" — AI analyses the document and prepares the full slide-by-slide presentation with colours and image suggestions. First add your free Gemini API key in Settings.">ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
     <label class="f" data-bn="প্রেজেন্টেশনের শিরোনাম" data-en="Presentation Title">প্রেজেন্টেশনের শিরোনাম</label>
     <input type="text" id="presTitle" placeholder="যেমন: বার্ষিক অগ্রগতি উপস্থাপনা ২০২৬">
     <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
@@ -479,11 +486,12 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
 </section>
 
 <!-- SETTINGS -->
-<section class="view" id="view-settings">
+<section class="view" id="view-settings" data-owner-only>
   <div class="panel">
     <h2 data-bn="⚙️ সেটিংস — Gemini API key" data-en="⚙️ Settings — Gemini API key">⚙️ সেটিংস — Gemini API key</h2>
     <p class="sub" data-bn="AI দিয়ে রিপোর্ট, কেস স্টাডি, প্রেজেন্টেশন ও ট্রেনিং রিপোর্ট তৈরি করতে নিজের ফ্রি Gemini API key একবার বসান।" data-en="Add your free Gemini API key once to generate reports, case studies, presentations and training reports with AI.">AI দিয়ে রিপোর্ট, কেস স্টাডি, প্রেজেন্টেশন ও ট্রেনিং রিপোর্ট তৈরি করতে নিজের ফ্রি Gemini API key একবার বসান।</p>
     <div class="note gold" data-bn="নিরাপত্তা: key শুধু এই ব্রাউজারেই থাকে (localStorage), কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। AI তৈরির সময় key সরাসরি আপনার ব্রাউজার থেকে Google-এ যায়। অন্যের কম্পিউটার/ফোনে key বসাবেন না।" data-en="Security: the key stays only in this browser (localStorage); it is never sent to or stored on any server. During AI generation it goes directly from your browser to Google. Do not enter your key on someone else's device.">নিরাপত্তা: key শুধু এই ব্রাউজারেই থাকে (localStorage), কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। AI তৈরির সময় key সরাসরি আপনার ব্রাউজার থেকে Google-এ যায়। অন্যের কম্পিউটার/ফোনে key বসাবেন না।</div>
+    <div class="note" style="margin-top:12px">🔒 এই সেটিংস শুধু মালিকের জন্য। আপনার Gemini key শুধু আপনার এই ব্রাউজারেই (localStorage) থাকে — শেয়ার করা লিংকে বা সাইটের কোডে key থাকে না, তাই লিংক পাওয়া অন্য কেউ আপনার key দেখতে বা ব্যবহার করতে পারবে না। নতুন ব্রাউজার/ফোনে মালিক হিসেবে ঢুকতে লিংকের শেষে <b>?owner=1</b> যোগ করে খুলুন।</div>
     <div class="keybox">
       <div id="keyStatus" style="font-weight:700;color:var(--green);margin-bottom:10px"></div>
       <label class="f" data-bn="Gemini API key" data-en="Gemini API key">Gemini API key</label>
@@ -516,6 +524,23 @@ select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px sol
 <script>
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfQz5WboGoZRdq0eduU2MJUYxaNpd39qgJE1jkNvYykO1eNLZk32VwETes73gj8YwV/exec';
 
+/* --- Owner access: ?owner=1 or #owner once, then remembered in this browser only --- */
+var PRW_OWNER = false;
+(function(){
+  try{
+    var q = new URLSearchParams(window.location.search);
+    if(q.get('owner')==='1' || window.location.hash==='#owner'){
+      try{ localStorage.setItem('prw-owner','1'); }catch(e){}
+    }
+    PRW_OWNER = (function(){ try{ return localStorage.getItem('prw-owner')==='1'; }catch(e){ return false; } })();
+  }catch(e){ PRW_OWNER = false; }
+  if(PRW_OWNER && document.body) document.body.classList.add('prw-owner');
+})();
+function applyOwnerVisibility(){
+  if(PRW_OWNER) document.body.classList.add('prw-owner');
+  else document.body.classList.remove('prw-owner');
+}
+
 var REPORT_SECTIONS = ['কভার তথ্য','সারসংক্ষেপ','ভূমিকা','কার্যক্রম','অর্জন','চ্যালেঞ্জ','শিখন','সুপারিশ','উপসংহার','সংযুক্তি'];
 var CASE_SECTIONS = ['শিরোনাম ও মৌলিক তথ্য','পটভূমি','সমস্যা/চ্যালেঞ্জ','হস্তক্ষেপ/কার্যক্রম','পরিবর্তন/ফলাফল','উপকারভোগীর বক্তব্য','শিখন','সুপারিশ','উপসংহার'];
 var TRAINING_SECTIONS = [
@@ -547,7 +572,9 @@ renderStructure('reportStructure', REPORT_SECTIONS);
 renderStructure('caseStructure', CASE_SECTIONS);
 renderStructure('trainingStructure', TRAINING_SECTIONS);
 
+applyOwnerVisibility();
 function showView(name){
+  if(name==='settings' && !PRW_OWNER){ name='home'; }
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
   var el=document.getElementById('view-'+name); if(el) el.classList.add('active');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('active', b.dataset.view===name);});
@@ -1517,7 +1544,7 @@ function getGeminiKey(){
 }
 function refreshKeyNotices(){
   var has=!!getGeminiKey();
-  document.querySelectorAll('.keynotice').forEach(function(n){ n.classList.toggle('show', !has); });
+  document.querySelectorAll('.keynotice').forEach(function(n){ n.classList.toggle('show', PRW_OWNER && !has); });
 }
 function renderStaffFiles(){
   var inp=document.getElementById('stFiles'), ul=document.getElementById('stFileList');
@@ -1759,6 +1786,10 @@ async function verifyGeminiKey(){
 function bnNum(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d];});}
 
 async function generateAI(kind){
+  if(!PRW_OWNER){
+    showAiMsg(kind,'err','AI দিয়ে তৈরি করা শুধু মালিকের জন্য। রিপোর্ট জমা দিতে স্টাফ কর্নার ব্যবহার করুন।');
+    return;
+  }
   var key=getGeminiKey();
   if(!key){
     showAiMsg(kind,'err','AI দিয়ে তৈরি করতে আগে সেটিংসে আপনার ফ্রি Gemini API key বসান (উপরের মেনুতে ⚙️ সেটিংস)। key ছাড়া নিচের "খসড়া তৈরি করুন" বাটনে কাঠামো অনুযায়ী খসড়া পাবেন।');
