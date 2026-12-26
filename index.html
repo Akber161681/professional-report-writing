@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Report Writing — সুশীলন</title>
+<meta name="description" content="Professional Report Writing: NGO report, case study, presentation, staff development training report and staff submission system for Shushilan.">
+<style>
+:root{--green:#063d2a;--green2:#0a5c3f;--green3:#0e7a52;--gold:#c9a227;--gold2:#e6c65a;--bg:#f4f7f4;--card:#fff;--ink:#17251e;--muted:#5c6f65;--line:#dce6de;--red:#b3261e;--radius:16px;--shadow:0 10px 30px rgba(6,61,42,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--green2)}
+header.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.topbar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,var(--gold2),var(--gold));display:grid;place-items:center;font-size:24px;color:var(--green);font-weight:800;flex:none}
+.brand h1{font-size:19px;line-height:1.25;letter-spacing:.2px}
+.brand p{font-size:12.5px;color:#cfe6d8}
+.lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px}
+.lang button.active{background:var(--gold);color:var(--green);font-weight:700}
+nav.tabs{max-width:1180px;margin:auto;display:flex;gap:6px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:rgba(255,255,255,.12);color:#eaf5ee;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14.5px;white-space:nowrap}
+nav.tabs button.active{background:#fff;color:var(--green);font-weight:700;border-color:#fff}
+main{max-width:1180px;margin:auto;padding:26px 18px 60px}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 60%,var(--green3) 100%);color:#fff;border-radius:22px;padding:44px 34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,198,90,.45),transparent 70%)}
+.hero .pill{display:inline-block;background:rgba(230,198,90,.18);border:1px solid var(--gold2);color:var(--gold2);border-radius:999px;padding:3px 14px;font-size:13px;margin-bottom:14px}
+.hero h2{font-size:clamp(26px,4.5vw,40px);line-height:1.3;max-width:760px}
+.hero p{margin-top:12px;color:#d8ecdf;max-width:720px;font-size:16.5px}
+.hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.btn{display:inline-block;background:var(--gold);color:var(--green);border:0;border-radius:12px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer;font-size:15.5px;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn.green{background:var(--green2);color:#fff}
+.btn.green:hover{background:var(--green3)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr 1fr;gap:12px}.hero{padding:30px 20px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:0 4px 16px rgba(6,61,42,.06);cursor:pointer;transition:.15s;text-align:left;font:inherit;color:inherit;width:100%}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:#e8f3ec;display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+.card h3{font-size:17.5px;color:var(--green);line-height:1.4}
+.card p{font-size:14px;color:var(--muted);margin-top:7px}
+.staffcard{margin-top:18px;background:linear-gradient(135deg,#fff8e1,#fff);border:1.5px solid var(--gold);border-radius:var(--radius);padding:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 16px rgba(201,162,39,.15)}
+.staffcard h3{color:var(--green);font-size:20px}
+.staffcard p{color:var(--muted);font-size:15px;max-width:640px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 4px 16px rgba(6,61,42,.06)}
+@media(max-width:560px){.panel{padding:20px 16px}}
+.panel h2{color:var(--green);font-size:25px;line-height:1.35}
+.panel .sub{color:var(--muted);margin:8px 0 20px}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+ol.structure{list-style:none;counter-reset:s}
+ol.structure li{counter-increment:s;padding:9px 12px 9px 52px;position:relative;border-bottom:1px dashed var(--line);font-size:15.5px}
+ol.structure li::before{content:counter(s);position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+ol.structure li small{display:block;color:var(--muted);font-size:13px}
+.note{background:#eef6f0;border-left:4px solid var(--green3);border-radius:10px;padding:14px 16px;font-size:14.5px;margin:18px 0;color:#274435}
+.note.gold{background:#fff8e1;border-color:var(--gold)}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px;color:var(--green)}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;font-size:15.5px;background:#fbfdfb;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+textarea{min-height:130px;resize:vertical}
+.lengths{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.lengths label{flex:1;min-width:120px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px;text-align:center;background:#fbfdfb}
+.lengths input{accent-color:var(--green2)}
+.lengths label:has(input:checked){border-color:var(--gold);background:#fff8e1;font-weight:700;color:var(--green)}
+.preview{margin-top:24px;border:1.5px solid var(--line);border-radius:14px;padding:26px;background:#fff;display:none}
+.preview.show{display:block}
+.preview h1{font-size:22px;color:var(--green);text-align:center;line-height:1.4}
+.preview .meta{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 18px}
+.preview h3{color:var(--green2);margin:20px 0 6px;font-size:17px;border-bottom:2px solid #e8f3ec;padding-bottom:4px}
+.preview p{font-size:15.5px;white-space:pre-wrap}
+.preview table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.preview th,.preview td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.preview th{background:#e8f3ec;color:var(--green)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.templates label{border:1.5px solid var(--line);border-radius:13px;padding:14px 12px;cursor:pointer;text-align:center;font-size:15px;background:#fbfdfb}
+.templates input{accent-color:var(--green2);display:block;margin:0 auto 7px}
+.templates label:has(input:checked){border-color:var(--gold);background:#fff8e1;font-weight:700;color:var(--green)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.numsec{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdfb}
+.numsec h4{color:var(--green);font-size:15.5px;margin-bottom:12px;line-height:1.45}
+.numfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.numfields label{font-size:13px;color:var(--muted);font-weight:600;display:block}
+.numfields input{margin-top:4px;padding:9px 10px}
+.msg{display:none;border-radius:12px;padding:16px 18px;margin-top:20px;font-size:15.5px}
+.msg.ok{display:block;background:#e6f4ea;border:1.5px solid var(--green3);color:#0b4d33}
+.msg.err{display:block;background:#fdecea;border:1.5px solid var(--red);color:#7a1712}
+.about{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.avatar{width:150px;height:180px;border-radius:16px;background:linear-gradient(160deg,var(--green2),var(--green));display:grid;place-items:center;color:var(--gold2);font-size:52px;font-weight:800;box-shadow:var(--shadow);border:3px solid var(--gold)}
+.about h3{font-size:26px;color:var(--green)}
+.about .desig{font-size:17px;color:var(--green2);font-weight:600}
+.about p{color:var(--muted);max-width:560px;margin-top:10px}
+footer{background:var(--green);color:#cfe6d8;text-align:center;padding:26px 18px;font-size:14px}
+footer b{color:#fff}
+.slideout{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.slide{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.slide .hd{background:linear-gradient(135deg,var(--green2),var(--green3));color:#fff;padding:12px 16px;font-weight:700;font-size:15px}
+.slide .bd{padding:14px 16px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <div class="logo">✎</div>
+    <div class="brand">
+      <h1>Professional Report Writing</h1>
+      <p data-bn="সুশীলন — এনজিও রিপোর্টিং সিস্টেম" data-en="Shushilan — NGO Reporting System">সুশীলন — এনজিও রিপোর্টিং সিস্টেম</p>
+    </div>
+    <div class="lang">
+      <button id="langBn" class="active" onclick="setLang('bn')">বাংলা</button>
+      <button id="langEn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="active" data-bn="হোম" data-en="Home">হোম</button>
+    <button data-view="report" data-bn="রিপোর্ট" data-en="Report">রিপোর্ট</button>
+    <button data-view="case" data-bn="কেস স্টাডি" data-en="Case Study">কেস স্টাডি</button>
+    <button data-view="presentation" data-bn="প্রেজেন্টেশন" data-en="Presentation">প্রেজেন্টেশন</button>
+    <button data-view="training" data-bn="স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট" data-en="Staff Development Training Report">স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট</button>
+    <button data-view="staff" data-bn="স্টাফ কর্নার (জমা)" data-en="Staff Corner (Submit)">স্টাফ কর্নার (জমা)</button>
+    <button data-view="about" data-bn="About / Developer" data-en="About / Developer">About / Developer</button>
+  </nav>
+</header>
+<main>
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <span class="pill" data-bn="সুশীলন • অভ্যন্তরীণ রিপোর্টিং সিস্টেম" data-en="Shushilan • Internal Reporting System">সুশীলন • অভ্যন্তরীণ রিপোর্টিং সিস্টেম</span>
+    <h2 data-bn="পেশাদার রিপোর্ট, কেস স্টাডি ও প্রেজেন্টেশন — এক জায়গায়" data-en="Professional reports, case studies and presentations — in one place">পেশাদার রিপোর্ট, কেস স্টাডি ও প্রেজেন্টেশন — এক জায়গায়</h2>
+    <p data-bn="স্ট্যান্ডার্ড NGO কাঠামোতে রিপোর্ট ও কেস স্টাডি, AI-সাজানো প্রেজেন্টেশন, স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট — আর স্টাফরা স্টাফ কর্নার থেকে সরাসরি রিপোর্ট জমা দিতে পারবেন।" data-en="Reports and case studies in standard NGO structures, AI-designed presentations, staff development training reports — and staff can submit reports directly from the Staff Corner.">স্ট্যান্ডার্ড NGO কাঠামোতে রিপোর্ট ও কেস স্টাডি, AI-সাজানো প্রেজেন্টেশন, স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট — আর স্টাফরা স্টাফ কর্নার থেকে সরাসরি রিপোর্ট জমা দিতে পারবেন।</p>
+    <div class="cta">
+      <button class="btn" onclick="showView('staff')" data-bn="রিপোর্ট জমা দিন" data-en="Submit a Report">রিপোর্ট জমা দিন</button>
+      <button class="btn ghost" onclick="showView('report')" data-bn="রিপোর্টের কাঠামো দেখুন" data-en="See Report Structure">রিপোর্টের কাঠামো দেখুন</button>
+    </div>
+  </div>
+  <div class="grid4">
+    <button class="card" onclick="showView('report')"><div class="ic">📄</div><h3 data-bn="রিপোর্ট" data-en="Report">রিপোর্ট</h3><p data-bn="১০ সেকশনের স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট।" data-en="Professional report in a 10-section standard NGO structure.">১০ সেকশনের স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট।</p></button>
+    <button class="card" onclick="showView('case')"><div class="ic">🌱</div><h3 data-bn="কেস স্টাডি" data-en="Case Study">কেস স্টাডি</h3><p data-bn="৯ সেকশনের স্ট্যান্ডার্ড কাঠামোতে পরিবর্তনের গল্প।" data-en="A story of change in a 9-section standard structure.">৯ সেকশনের স্ট্যান্ডার্ড কাঠামোতে পরিবর্তনের গল্প।</p></button>
+    <button class="card" onclick="showView('presentation')"><div class="ic">📊</div><h3 data-bn="প্রেজেন্টেশন" data-en="Presentation">প্রেজেন্টেশন</h3><p data-bn="ডকুমেন্ট পড়ে AI নিজে স্লাইড, রং ও ছবি সাজায়।" data-en="AI reads your document and designs slides, colours and images.">ডকুমেন্ট পড়ে AI নিজে স্লাইড, রং ও ছবি সাজায়।</p></button>
+    <button class="card" onclick="showView('training')"><div class="ic">🎓</div><h3 data-bn="স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট" data-en="Staff Development Training Report">স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট</h3><p data-bn="নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট।" data-en="Training report in the fixed 12-section structure.">নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট।</p></button>
+  </div>
+  <div class="staffcard">
+    <div style="flex:1;min-width:240px">
+      <h3 data-bn="👥 স্টাফ কর্নার" data-en="👥 Staff Corner">👥 স্টাফ কর্নার</h3>
+      <p data-bn="মাসিক, সাপ্তাহিক, বার্ষিক ও মাঠ পরিদর্শন রিপোর্ট এবং কেস স্টাডি এখান থেকে জমা দিন। জমা সরাসরি সুপারভাইজারের কাছে পৌঁছে যাবে।" data-en="Submit monthly, weekly, annual and field visit reports and case studies here. Submissions go directly to your supervisor.">মাসিক, সাপ্তাহিক, বার্ষিক ও মাঠ পরিদর্শন রিপোর্ট এবং কেস স্টাডি এখান থেকে জমা দিন। জমা সরাসরি সুপারভাইজারের কাছে পৌঁছে যাবে।</p>
+    </div>
+    <button class="btn green" onclick="showView('staff')" data-bn="জমা দিতে যান →" data-en="Go to Submit →">জমা দিতে যান →</button>
+  </div>
+</section>
+<!-- REPORT -->
+<section class="view" id="view-report">
+  <div class="panel">
+    <h2 data-bn="📄 রিপোর্ট" data-en="📄 Report">📄 রিপোর্ট</h2>
+    <p class="sub" data-bn="স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট তৈরি করুন।" data-en="Prepare a professional report in the standard NGO structure.">স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট তৈরি করুন।</p>
+    <div class="cols">
+      <div>
+        <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)" data-en="Standard Structure (10 sections)">স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)</h3>
+        <ol class="structure" id="reportStructure"></ol>
+        <div class="note" data-bn="AI দিয়ে সম্পূর্ণ রিপোর্ট তৈরি (তথ্য বিশ্লেষণ, active voice, বাংলা/English) মালিকের সংস্করণে পাওয়া যায়। এখানে কাঠামো অনুযায়ী খসড়া তৈরি করে ডাউনলোড করতে পারবেন।" data-en="Full AI report generation (information analysis, active voice, Bangla/English) is available in the owner's version. Here you can prepare a structured draft and download it.">AI দিয়ে সম্পূর্ণ রিপোর্ট তৈরি (তথ্য বিশ্লেষণ, active voice, বাংলা/English) মালিকের সংস্করণে পাওয়া যায়। এখানে কাঠামো অনুযায়ী খসড়া তৈরি করে ডাউনলোড করতে পারবেন।</div>
+      </div>
+      <div>
+        <label class="f" data-bn="রিপোর্টের শিরোনাম" data-en="Report Title">রিপোর্টের শিরোনাম</label>
+        <input type="text" id="reportTitle" placeholder="যেমন: মাসিক অগ্রগতি রিপোর্ট — ডিসেম্বর ২০২৬">
+        <label class="f" data-bn="রিপোর্টের দৈর্ঘ্য" data-en="Report Length">রিপোর্টের দৈর্ঘ্য</label>
+        <div class="lengths">
+          <label><input type="radio" name="reportLength" value="ছোট (১–৩ পৃষ্ঠা)"><span data-bn="ছোট" data-en="Short">ছোট</span><br>1–3 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
+          <label><input type="radio" name="reportLength" value="স্ট্যান্ডার্ড (৪–৫ পৃষ্ঠা)" checked><span data-bn="স্ট্যান্ডার্ড" data-en="Standard">স্ট্যান্ডার্ড</span><br>4–5 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
+          <label><input type="radio" name="reportLength" value="বিস্তারিত (৭–৮ পৃষ্ঠা)"><span data-bn="বিস্তারিত" data-en="Detailed">বিস্তারিত</span><br>7–8 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
+        </div>
+        <label class="f" data-bn="তথ্য / বিবরণ লিখুন" data-en="Write information / details">তথ্য / বিবরণ লিখুন</label>
+        <textarea id="reportInfo" placeholder="কার্যক্রম, অর্জন, সংখ্যা, চ্যালেঞ্জ — যা যা রিপোর্টে থাকবে এখানে লিখুন..."></textarea>
+        <div class="actions">
+          <button class="btn green" onclick="makeDraft('report')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('reportPreview','report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview" id="reportPreview"></div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="view" id="view-case">
+  <div class="panel">
+    <h2 data-bn="🌱 কেস স্টাডি" data-en="🌱 Case Study">🌱 কেস স্টাডি</h2>
+    <p class="sub" data-bn="উপকারভোগীর পরিবর্তনের গল্প স্ট্যান্ডার্ড কাঠামোতে সাজান।" data-en="Present a beneficiary's story of change in the standard structure.">উপকারভোগীর পরিবর্তনের গল্প স্ট্যান্ডার্ড কাঠামোতে সাজান।</p>
+    <div class="cols">
+      <div>
+        <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)" data-en="Standard Structure (9 sections)">স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)</h3>
+        <ol class="structure" id="caseStructure"></ol>
+        <div class="note" data-bn="AI দিয়ে সম্পূর্ণ কেস স্টাডি তৈরি মালিকের সংস্করণে পাওয়া যায়। এখানে কাঠামো অনুযায়ী খসড়া তৈরি করে ডাউনলোড করতে পারবেন।" data-en="Full AI case study generation is available in the owner's version. Here you can prepare a structured draft and download it.">AI দিয়ে সম্পূর্ণ কেস স্টাডি তৈরি মালিকের সংস্করণে পাওয়া যায়। এখানে কাঠামো অনুযায়ী খসড়া তৈরি করে ডাউনলোড করতে পারবেন।</div>
+      </div>
+      <div>
+        <label class="f" data-bn="কেস স্টাডির শিরোনাম" data-en="Case Study Title">কেস স্টাডির শিরোনাম</label>
+        <input type="text" id="caseTitle" placeholder="যেমন: রহিমার ঘুরে দাঁড়ানোর গল্প">
+        <label class="f" data-bn="তথ্য / গল্পের বিবরণ লিখুন" data-en="Write information / story details">তথ্য / গল্পের বিবরণ লিখুন</label>
+        <textarea id="caseInfo" placeholder="উপকারভোগীর পটভূমি, সমস্যা, সহায়তা, পরিবর্তন, তার নিজের বক্তব্য..."></textarea>
+        <div class="actions">
+          <button class="btn green" onclick="makeDraft('case')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('casePreview','case-study.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview" id="casePreview"></div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section class="view" id="view-presentation">
+  <div class="panel">
+    <h2 data-bn="📊 প্রেজেন্টেশন" data-en="📊 Presentation">📊 প্রেজেন্টেশন</h2>
+    <p class="sub" data-bn="ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।" data-en="Upload a document and AI analyses it to decide how many slides are needed, what goes on each slide, and which colours and images fit best.">ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।</p>
+    <div class="note gold" data-bn="AI দিয়ে সম্পূর্ণ প্রেজেন্টেশন তৈরি (স্লাইড, রং, ছবিসহ PowerPoint ডাউনলোড) মালিকের সংস্করণে পাওয়া যায়। এখানে শিরোনাম ও ডকুমেন্ট দিয়ে স্লাইডের রূপরেখা (outline) দেখতে পারবেন।" data-en="Full AI presentation generation (slides, colours, images, PowerPoint download) is available in the owner's version. Here you can preview a slide outline from a title and document.">AI দিয়ে সম্পূর্ণ প্রেজেন্টেশন তৈরি (স্লাইড, রং, ছবিসহ PowerPoint ডাউনলোড) মালিকের সংস্করণে পাওয়া যায়। এখানে শিরোনাম ও ডকুমেন্ট দিয়ে স্লাইডের রূপরেখা (outline) দেখতে পারবেন।</div>
+    <label class="f" data-bn="প্রেজেন্টেশনের শিরোনাম" data-en="Presentation Title">প্রেজেন্টেশনের শিরোনাম</label>
+    <input type="text" id="presTitle" placeholder="যেমন: বার্ষিক অগ্রগতি উপস্থাপনা ২০২৬">
+    <label class="f" data-bn="ডকুমেন্ট আপলোড করুন (PDF / Word / ছবি)" data-en="Upload document (PDF / Word / image)">ডকুমেন্ট আপলোড করুন (PDF / Word / ছবি)</label>
+    <input type="file" id="presFile">
+    <label class="f" data-bn="অথবা মূল তথ্য লিখুন" data-en="Or write the key information">অথবা মূল তথ্য লিখুন</label>
+    <textarea id="presInfo" placeholder="প্রেজেন্টেশনে যে মূল বিষয়গুলো থাকবে..."></textarea>
+    <div class="actions">
+      <button class="btn green" onclick="makeOutline()" data-bn="স্লাইড রূপরেখা দেখুন" data-en="Preview Slide Outline">স্লাইড রূপরেখা দেখুন</button>
+    </div>
+    <div id="presOutline"></div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="view" id="view-training">
+  <div class="panel">
+    <h2 data-bn="🎓 স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট" data-en="🎓 Staff Development Training Report">🎓 স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট</h2>
+    <p class="sub" data-bn="নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট তৈরি করুন।" data-en="Prepare a training report in the fixed 12-section structure.">নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট তৈরি করুন।</p>
+    <div class="cols">
+      <div>
+        <h3 style="color:var(--green);margin-bottom:10px" data-bn="আদর্শ কাঠামো (১২ সেকশন)" data-en="Standard Structure (12 sections)">আদর্শ কাঠামো (১২ সেকশন)</h3>
+        <ol class="structure" id="trainingStructure"></ol>
+      </div>
+      <div>
+        <label class="f" data-bn="প্রজেক্ট" data-en="Project">প্রজেক্ট</label>
+        <input type="text" id="trProject" value="সুশীলন">
+        <label class="f" data-bn="স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)" data-en="Staff Development Training Number">স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)</label>
+        <input type="text" id="trNumber" placeholder="যেমন: ৫ম">
+        <label class="f" data-bn="প্রশিক্ষণের বিষয়" data-en="Training Topic">প্রশিক্ষণের বিষয়</label>
+        <input type="text" id="trTopic" placeholder="প্রশিক্ষণের বিষয় লিখুন">
+        <label class="f" data-bn="তারিখ" data-en="Date">তারিখ</label>
+        <input type="date" id="trDate">
+        <label class="f" data-bn="সময়" data-en="Time">সময়</label>
+        <input type="text" id="trTime" placeholder="যেমন: সকাল ৯টা — বিকাল ৫টা">
+        <label class="f" data-bn="স্থান" data-en="Venue">স্থান</label>
+        <input type="text" id="trPlace" placeholder="প্রশিক্ষণের স্থান">
+        <label class="f" data-bn="অংশগ্রহণকারী" data-en="Participants">অংশগ্রহণকারী</label>
+        <input type="text" id="trParticipants" placeholder="যেমন: ২৫ জন (নারী ১২, পুরুষ ১৩)">
+        <label class="f" data-bn="প্রশিক্ষণের বিবরণ / তথ্য লিখুন" data-en="Write training details / information">প্রশিক্ষণের বিবরণ / তথ্য লিখুন</label>
+        <textarea id="trInfo" placeholder="উদ্দেশ্য, পদ্ধতি, সেশন, প্রতিক্রিয়া, চ্যালেঞ্জ, শিখন..."></textarea>
+        <div class="actions">
+          <button class="btn green" onclick="makeTrainingDraft()" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('trainingPreview','training-report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview" id="trainingPreview"></div>
+  </div>
+</section>
+<!-- STAFF CORNER -->
+<section class="view" id="view-staff">
+  <div class="panel">
+    <h2 data-bn="👥 স্টাফ কর্নার — রিপোর্ট জমা" data-en="👥 Staff Corner — Report Submission">👥 স্টাফ কর্নার — রিপোর্ট জমা</h2>
+    <p class="sub" data-bn="নিচের তথ্য দিয়ে আপনার রিপোর্ট জমা দিন। জমা সরাসরি সুপারভাইজারের কাছে পৌঁছে যাবে।" data-en="Fill in the information below to submit your report. It will go directly to your supervisor.">নিচের তথ্য দিয়ে আপনার রিপোর্ট জমা দিন। জমা সরাসরি সুপারভাইজারের কাছে পৌঁছে যাবে।</p>
+    <div class="cols" style="grid-template-columns:1fr 1fr">
+      <div>
+        <label class="f" data-bn="নাম *" data-en="Name *">নাম *</label>
+        <input type="text" id="stName" placeholder="আপনার নাম">
+        <label class="f" data-bn="পদবী *" data-en="Designation *">পদবী *</label>
+        <input type="text" id="stDesignation" placeholder="আপনার পদবী">
+      </div>
+      <div>
+        <label class="f" data-bn="কর্ম এলাকা *" data-en="Work Area *">কর্ম এলাকা *</label>
+        <input type="text" id="stArea" placeholder="আপনার কর্ম এলাকা / ইউনিয়ন">
+        <label class="f" data-bn="শিরোনাম" data-en="Title">শিরোনাম</label>
+        <input type="text" id="stTitle" placeholder="রিপোর্টের শিরোনাম (যদি থাকে)">
+      </div>
+    </div>
+    <label class="f" data-bn="রিপোর্টের ধরন বেছে নিন *" data-en="Choose report type *">রিপোর্টের ধরন বেছে নিন *</label>
+    <div class="templates" id="stTemplates">
+      <label><input type="radio" name="stType" value="মাসিক রিপোর্ট"><span data-bn="মাসিক রিপোর্ট" data-en="Monthly Report">মাসিক রিপোর্ট</span></label>
+      <label><input type="radio" name="stType" value="সাপ্তাহিক রিপোর্ট"><span data-bn="সাপ্তাহিক রিপোর্ট" data-en="Weekly Report">সাপ্তাহিক রিপোর্ট</span></label>
+      <label><input type="radio" name="stType" value="বার্ষিক রিপোর্ট"><span data-bn="বার্ষিক রিপোর্ট" data-en="Annual Report">বার্ষিক রিপোর্ট</span></label>
+      <label><input type="radio" name="stType" value="মাঠ পরিদর্শন রিপোর্ট"><span data-bn="মাঠ পরিদর্শন রিপোর্ট" data-en="Field Visit Report">মাঠ পরিদর্শন রিপোর্ট</span></label>
+      <label><input type="radio" name="stType" value="কেস স্টাডি"><span data-bn="কেস স্টাডি" data-en="Case Study">কেস স্টাডি</span></label>
+    </div>
+    <div id="numericWrap" style="display:none">
+      <div class="note gold" data-bn="নিচের টেমপ্লেটের সংখ্যাগুলো পূরণ করুন (মোট / Male / Female)।" data-en="Fill in the template numbers below (Total / Male / Female).">নিচের টেমপ্লেটের সংখ্যাগুলো পূরণ করুন (মোট / Male / Female)।</div>
+      <div class="numgrid" id="numericSections"></div>
+    </div>
+    <label class="f" data-bn="অথবা এখানে লিখুন" data-en="Or write here">অথবা এখানে লিখুন</label>
+    <textarea id="stText" placeholder="রিপোর্ট / কেস স্টাডির বিবরণ এখানে লিখুন..."></textarea>
+    <label class="f" data-bn="ফাইল সংযুক্ত করুন (PDF / Word / ছবি — সব মিলিয়ে সর্বোচ্চ 8 MB)" data-en="Attach files (PDF / Word / image — maximum 8 MB total)">ফাইল সংযুক্ত করুন (PDF / Word / ছবি — সব মিলিয়ে সর্বোচ্চ 8 MB)</label>
+    <input type="file" id="stFiles" multiple>
+    <div class="actions">
+      <button class="btn green" id="stSubmit" onclick="submitStaff()" style="font-size:17px;padding:14px 36px" data-bn="জমা দিন" data-en="Submit">জমা দিন</button>
+    </div>
+    <div class="msg" id="stMsg"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about">
+  <div class="panel">
+    <h2 data-bn="About / Developer" data-en="About / Developer">About / Developer</h2>
+    <p class="sub" data-bn="এই রিপোর্টিং সিস্টেমটি সুশীলনের মাঠপর্যায়ের কাজ সহজ করার জন্য তৈরি।" data-en="This reporting system was built to make Shushilan's field-level work easier.">এই রিপোর্টিং সিস্টেমটি সুশীলনের মাঠপর্যায়ের কাজ সহজ করার জন্য তৈরি।</p>
+    <div class="about">
+      <div class="avatar">আ</div>
+      <div>
+        <h3>মোঃ আকবর হোসেন</h3>
+        <div class="desig" data-bn="ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর" data-en="Union Field Facilitator">ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর</div>
+        <div style="font-size:16px;color:var(--muted)">সুশীলন (Shushilan)</div>
+        <p data-bn="Professional Report Writing সিস্টেমের পরিকল্পনা ও তত্ত্বাবধান: মোঃ আকবর হোসেন। স্টাফরা স্টাফ কর্নার থেকে রিপোর্ট জমা দিলে তা সরাসরি তার কাছে পৌঁছে যায়।" data-en="Professional Report Writing was planned and is supervised by Md. Akbar Hossain. Reports submitted by staff from the Staff Corner reach him directly.">Professional Report Writing সিস্টেমের পরিকল্পনা ও তত্ত্বাবধান: মোঃ আকবর হোসেন। স্টাফরা স্টাফ কর্নার থেকে রিপোর্ট জমা দিলে তা সরাসরি তার কাছে পৌঁছে যায়।</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <b>Professional Report Writing</b> • সুশীলন (Shushilan)<br>
+  <span data-bn="প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর" data-en="Prepared by: Md. Akbar Hossain, Union Field Facilitator">প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর</span>
+</footer>
+
+<script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfQz5WboGoZRdq0eduU2MJUYxaNpd39qgJE1jkNvYykO1eNLZk32VwETes73gj8YwV/exec';
+
+var REPORT_SECTIONS = ['কভার তথ্য','সারসংক্ষেপ','ভূমিকা','কার্যক্রম','অর্জন','চ্যালেঞ্জ','শিখন','সুপারিশ','উপসংহার','সংযুক্তি'];
+var CASE_SECTIONS = ['শিরোনাম ও মৌলিক তথ্য','পটভূমি','সমস্যা/চ্যালেঞ্জ','হস্তক্ষেপ/কার্যক্রম','পরিবর্তন/ফলাফল','উপকারভোগীর বক্তব্য','শিখন','সুপারিশ','উপসংহার'];
+var TRAINING_SECTIONS = [
+  ['শিরোনাম ও মৌলিক তথ্য','Cover Information'],
+  ['ভূমিকা','Introduction'],
+  ['প্রশিক্ষণের উদ্দেশ্য','Objectives'],
+  ['পদ্ধতি','Methodologies'],
+  ['আলোচ্য বিষয়','Session Contents / Agenda Table'],
+  ['সেশন পরিচালনার বিবরণ','Session Proceedings'],
+  ['অংশগ্রহণকারীদের প্রতিক্রিয়া','Participant Feedback'],
+  ['চ্যালেঞ্জ','Challenges'],
+  ['শিখনফল','Learnings'],
+  ['সুপারিশ','Recommendations / Way forward'],
+  ['উপসংহার','Conclusion'],
+  ['সংযুক্তি','Annex — Photos, Schedule, Questionnaire, News/paper']
+];
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+
+function renderStructure(id, sections){
+  var ol=document.getElementById(id); if(!ol) return;
+  ol.innerHTML = sections.map(function(s){
+    if(Array.isArray(s)) return '<li>'+esc(s[0])+'<small>'+esc(s[1])+'</small></li>';
+    return '<li>'+esc(s)+'</li>';
+  }).join('');
+}
+renderStructure('reportStructure', REPORT_SECTIONS);
+renderStructure('caseStructure', CASE_SECTIONS);
+renderStructure('trainingStructure', TRAINING_SECTIONS);
+
+function showView(name){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  var el=document.getElementById('view-'+name); if(el) el.classList.add('active');
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('active', b.dataset.view===name);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#tabs button').forEach(function(b){
+  b.addEventListener('click',function(){showView(b.dataset.view);});
+});
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.getElementById('langBn').classList.toggle('active', lang==='bn');
+  document.getElementById('langEn').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-bn]').forEach(function(el){
+    el.textContent = lang==='en' ? el.dataset.en : el.dataset.bn;
+  });
+  try{localStorage.setItem('prw-lang',lang);}catch(e){}
+}
+try{var savedLang=localStorage.getItem('prw-lang'); if(savedLang==='en') setLang('en');}catch(e){}
+
+function draftHtml(title, meta, sections, info, infoSectionIndex){
+  var html='<h1>'+esc(title||'শিরোনাম')+'</h1>';
+  html+='<div class="meta">'+esc(meta)+'</div>';
+  sections.forEach(function(s,i){
+    var name=Array.isArray(s)?s[0]+' ('+s[1]+')':s;
+    html+='<h3>'+(i+1)+'. '+esc(name)+'</h3>';
+    if(i===infoSectionIndex && info){ html+='<p>'+esc(info)+'</p>'; }
+    else if(i===0){ html+='<p>প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন।</p>'; }
+    else { html+='<p style="color:#5c6f65">[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]</p>'; }
+  });
+  return html;
+}
+
+function makeDraft(kind){
+  var isReport = kind==='report';
+  var title = val(isReport?'reportTitle':'caseTitle');
+  var info = val(isReport?'reportInfo':'caseInfo');
+  var sections = isReport?REPORT_SECTIONS:CASE_SECTIONS;
+  var meta = 'সুশীলন (Shushilan)';
+  if(isReport){
+    var len=document.querySelector('input[name=reportLength]:checked');
+    meta += ' • দৈর্ঘ্য: '+(len?len.value:'স্ট্যান্ডার্ড (৪–৫ পৃষ্ঠা)');
+  }
+  var box=document.getElementById(isReport?'reportPreview':'casePreview');
+  box.innerHTML=draftHtml(title, meta, sections, info, isReport?2:1);
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function makeTrainingDraft(){
+  var topic=val('trTopic'), num=val('trNumber');
+  var title='স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'+(num?' — '+num:'')+(topic?': '+topic:'');
+  var cover=[
+    ['প্রজেক্ট', val('trProject')||'সুশীলন'],
+    ['স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)', num||'—'],
+    ['প্রশিক্ষণের বিষয়', topic||'—'],
+    ['তারিখ', val('trDate')||'—'],
+    ['সময়', val('trTime')||'—'],
+    ['স্থান', val('trPlace')||'—'],
+    ['অংশগ্রহণকারী', val('trParticipants')||'—']
+  ];
+  var html='<h1>'+esc(title)+'</h1><div class="meta">সুশীলন (Shushilan)</div>';
+  TRAINING_SECTIONS.forEach(function(s,i){
+    html+='<h3>'+(i+1)+'. '+esc(s[0])+' ('+esc(s[1])+')</h3>';
+    if(i===0){
+      html+='<table>'+cover.map(function(r){return '<tr><th style="width:42%">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
+    } else if(i===4){
+      html+='<table><tr><th>পর্ব</th><th>সময়</th><th>আলোচ্য বিষয়</th></tr>'
+        +'<tr><td>প্রথম পর্ব</td><td>—</td><td>[বিষয় লিখুন]</td></tr>'
+        +'<tr><td>দ্বিতীয় পর্ব</td><td>—</td><td>[বিষয় লিখুন]</td></tr></table>';
+    } else if(i===1 && val('trInfo')){
+      html+='<p>'+esc(val('trInfo'))+'</p>';
+    } else if(i===11){
+      html+='<p>ছবি, সময়সূচি, প্রশ্নপত্র, সংবাদ/কাগজপত্র [সংযুক্তি প্রয়োজন]</p>';
+    } else {
+      html+='<p style="color:#5c6f65">[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]</p>';
+    }
+  });
+  var box=document.getElementById('trainingPreview');
+  box.innerHTML=html; box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function makeOutline(){
+  var title=val('presTitle')||'প্রেজেন্টেশন';
+  var file=document.getElementById('presFile');
+  var fileName=(file&&file.files&&file.files[0])?file.files[0].name:'';
+  var info=val('presInfo');
+  var slides=[
+    ['শিরোনাম স্লাইড', title+' — সুশীলন'],
+    ['পটভূমি ও উদ্দেশ্য','কেন এই উপস্থাপনা, মূল উদ্দেশ্য কী'],
+    ['মূল কার্যক্রম','প্রধান কার্যক্রমসমূহ সংক্ষেপে'],
+    ['অর্জন ও ফলাফল','সংখ্যা ও ফলাফল চার্ট/ছবিসহ'],
+    ['চ্যালেঞ্জ','মাঠপর্যায়ের প্রধান চ্যালেঞ্জ'],
+    ['শিখন','অভিজ্ঞতা থেকে পাওয়া শিখন'],
+    ['সুপারিশ ও পরবর্তী পদক্ষেপ','আগামীর পরিকল্পনা'],
+    ['ধন্যবাদ','প্রশ্ন ও আলোচনা']
+  ];
+  var html='<div class="note">AI মালিকের সংস্করণে ডকুমেন্ট বিশ্লেষণ করে স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবি নিজে ঠিক করে। নিচে একটি সাধারণ রূপরেখা দেওয়া হলো।'
+    +(fileName?'<br><b>আপলোড করা ডকুমেন্ট:</b> '+esc(fileName):'')
+    +(info?'<br><b>মূল তথ্য:</b> '+esc(info):'')+'</div>';
+  html+='<div class="slideout">'+slides.map(function(s,i){
+    return '<div class="slide"><div class="hd">স্লাইড '+(i+1)+': '+esc(s[0])+'</div><div class="bd">'+esc(s[1])+'</div></div>';
+  }).join('')+'</div>';
+  document.getElementById('presOutline').innerHTML=html;
+}
+
+function downloadDoc(previewId, filename){
+  var box=document.getElementById(previewId);
+  if(!box || !box.innerHTML.trim()){
+    alert('আগে "খসড়া তৈরি করুন" বাটনে চাপ দিয়ে খসড়া তৈরি করুন।');
+    return;
+  }
+  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>Document</title>'
+    +'<style>body{font-family:"Noto Sans Bengali",sans-serif;line-height:1.7}h1{text-align:center;color:#063d2a}h3{color:#0a5c3f}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px 10px;text-align:left}.meta{text-align:center;color:#555}</style></head><body>'
+    +box.innerHTML+'</body></html>';
+  var blob=new Blob(['\ufeff'+doc],{type:'application/msword'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+
+/* ---------- Staff Corner ---------- */
+var NUMERIC_SECTIONS = [
+  {title:'Anticipatory Action উপকারভোগীর household তথ্য', fields:['মোট household','মোট জনসংখ্যা','Male','Female']},
+  {title:'SRSP household তথ্য', fields:['মোট household','মোট জনসংখ্যা','Male','Female']},
+  {title:'UDMC-র মানুষের সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'WDMC-র মানুষের সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'UZDMC-র মানুষের সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'SMC কমিটির সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'সাধারণ জনগণের সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'ভলান্টিয়ারদের সাথে কথা', fields:['মোট','Male','Female']},
+  {title:'চা দোকান / Others লোকের সাথে কথা', fields:['মোট','Male','Female']}
+];
+var NUMERIC_TYPES = ['মাসিক রিপোর্ট','সাপ্তাহিক রিপোর্ট','বার্ষিক রিপোর্ট'];
+
+(function buildNumeric(){
+  var wrap=document.getElementById('numericSections');
+  wrap.innerHTML=NUMERIC_SECTIONS.map(function(sec,si){
+    var fields=sec.fields.map(function(f,fi){
+      return '<div><label>'+esc(f)+'<input type="number" min="0" inputmode="numeric" id="num-'+si+'-'+fi+'" placeholder="0"></label></div>';
+    }).join('');
+    return '<div class="numsec"><h4>'+(si+1)+'. '+esc(sec.title)+'</h4><div class="numfields">'+fields+'</div></div>';
+  }).join('');
+})();
+
+function selectedType(){
+  var r=document.querySelector('input[name=stType]:checked');
+  return r?r.value:'';
+}
+document.querySelectorAll('input[name=stType]').forEach(function(r){
+  r.addEventListener('change',function(){
+    document.getElementById('numericWrap').style.display =
+      NUMERIC_TYPES.indexOf(selectedType())>=0 ? 'block' : 'none';
+  });
+});
+
+function templateCountsSummary(){
+  if(NUMERIC_TYPES.indexOf(selectedType())<0) return '';
+  return NUMERIC_SECTIONS.map(function(sec,si){
+    var parts=sec.fields.map(function(f,fi){
+      var v=document.getElementById('num-'+si+'-'+fi).value.trim();
+      return f+': '+(v===''?'0':v);
+    });
+    return sec.title+' — '+parts.join(', ');
+  }).join('\n');
+}
+
+function showStaffMsg(ok, text){
+  var m=document.getElementById('stMsg');
+  m.className='msg '+(ok?'ok':'err');
+  m.textContent=text;
+  m.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function fileToBase64(file){
+  return new Promise(function(resolve,reject){
+    var reader=new FileReader();
+    reader.onload=function(){
+      var result=String(reader.result||'');
+      var comma=result.indexOf(',');
+      resolve({name:file.name, mimeType:file.type||'application/octet-stream', base64:comma>=0?result.slice(comma+1):result});
+    };
+    reader.onerror=function(){reject(new Error('ফাইল পড়া যায়নি: '+file.name));};
+    reader.readAsDataURL(file);
+  });
+}
+
+async function submitStaff(){
+  var btn=document.getElementById('stSubmit');
+  var name=val('stName'), designation=val('stDesignation'), area=val('stArea');
+  var reportType=selectedType();
+  if(!name || !designation || !area){
+    showStaffMsg(false,'দয়া করে নাম, পদবী ও কর্ম এলাকা পূরণ করুন।'); return;
+  }
+  if(!reportType){
+    showStaffMsg(false,'দয়া করে রিপোর্টের ধরন বেছে নিন।'); return;
+  }
+  var fileInput=document.getElementById('stFiles');
+  var files=fileInput&&fileInput.files?Array.prototype.slice.call(fileInput.files):[];
+  var total=files.reduce(function(sum,f){return sum+f.size;},0);
+  if(total>8*1024*1024){
+    showStaffMsg(false,'সংযুক্ত ফাইল সব মিলিয়ে 8 MB-এর বেশি হয়ে গেছে। ছোট ফাইল দিন অথবা ফাইলের সংখ্যা কমান।'); return;
+  }
+  btn.disabled=true;
+  var oldText=btn.textContent;
+  btn.textContent='জমা হচ্ছে...';
+  try{
+    var attachments=[];
+    for(var i=0;i<files.length;i++){ attachments.push(await fileToBase64(files[i])); }
+    var payload={
+      name:name,
+      designation:designation,
+      area:area,
+      reportType:reportType,
+      title:val('stTitle'),
+      text:val('stText'),
+      templateCounts:templateCountsSummary(),
+      attachments:attachments
+    };
+    var res=await fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload),
+      redirect:'follow'
+    });
+    var data=null;
+    try{ data=await res.json(); }catch(e){ data=null; }
+    if(res.ok && data && data.ok){
+      showStaffMsg(true,'ধন্যবাদ! আপনার রিপোর্ট সফলভাবে জমা হয়েছে। আপনার সুপারভাইজারের কাছে রিপোর্টটি পৌঁছে যাবে।');
+      document.getElementById('stTitle').value='';
+      document.getElementById('stText').value='';
+      if(fileInput) fileInput.value='';
+      document.querySelectorAll('#numericSections input').forEach(function(inp){inp.value='';});
+    } else {
+      showStaffMsg(false,'দুঃখিত, জমা পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনার লেখা তথ্য ফর্মেই আছে, হারায়নি।');
+    }
+  }catch(err){
+    showStaffMsg(false,'দুঃখিত, জমা পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনার লেখা তথ্য ফর্মেই আছে, হারায়নি।');
+  }finally{
+    btn.disabled=false;
+    btn.textContent=oldText;
+  }
+}
+</script>
+</body>
+</html>
