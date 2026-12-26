@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Professional Report Writing — সুশীলন</title>
 <meta name="description" content="Professional Report Writing: NGO report, case study, presentation, staff development training report and staff submission system for Shushilan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.maateen.me/nikosh/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/adorsho-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/siyam-rupali/font.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Tiro+Bangla&family=Baloo+Da+2:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
 <style>
-:root{--green:#063d2a;--green2:#0a5c3f;--green3:#0e7a52;--gold:#c9a227;--gold2:#e6c65a;--bg:#f4f7f4;--card:#fff;--ink:#17251e;--muted:#5c6f65;--line:#dce6de;--red:#b3261e;--radius:16px;--shadow:0 10px 30px rgba(6,61,42,.12)}
+:root{--bn-font:'Nikosh','Noto Sans Bengali','Hind Siliguri',sans-serif;--bn-head:'Noto Serif Bengali','Nikosh',serif;--green:#063d2a;--green2:#0a5c3f;--green3:#0e7a52;--gold:#c9a227;--gold2:#e6c65a;--bg:#f4f7f4;--card:#fff;--ink:#17251e;--muted:#5c6f65;--line:#dce6de;--red:#b3261e;--radius:16px;--shadow:0 10px 30px rgba(6,61,42,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body{font-family:var(--bn-font);background:var(--bg);color:var(--ink);line-height:1.65}
 a{color:var(--green2)}
 header.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .topbar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
@@ -144,6 +152,13 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
 .panel{background:linear-gradient(180deg,#ffffff,#f7fbf7)}
 .structure li{background:#eef6f0;border-left:4px solid var(--gold);border-radius:8px;padding:7px 12px;margin-bottom:7px}
 .slide-img{width:100%;height:100%;object-fit:cover;display:block}
+h1,h2,h3,.brand h1,.panel h2,.hero h2,.card h3,.staffcard h3,.about h3{font-family:var(--bn-head);font-weight:700}
+input,textarea,select,button{font-family:inherit}
+.fontpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8e1;border:1.5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:14px 0}
+.fontpick label{font-weight:700;color:var(--green);font-size:15px}
+.fontpick select{width:auto;min-width:220px;flex:1;background:#fff}
+.fontpick .fontpreview{flex-basis:100%;font-size:19px;color:var(--green);line-height:1.6}
+select.fontmini{width:auto;padding:11px 13px;border-radius:12px;border:1.5px solid var(--gold);background:#fff8e1;font-weight:700;color:var(--green);cursor:pointer}
 @media print{body{background:#fff}header.top,footer{display:none}}
 </style>
 </head>
@@ -226,6 +241,7 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
           <button class="btn green" onclick="makeDraft('report')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
           <button class="btn" onclick="downloadPdf('report')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
           <button class="btn" onclick="downloadDoc('report')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
+          <select class="fontmini bn-font-select" onchange="setBnFont(this.value)" aria-label="বাংলা ফন্ট" title="বাংলা ফন্ট"><option value="nikosh">Nikosh (নিকোষ) — রিপোর্টের জন্য</option><option value="adorsho">AdorshoLipi (আদর্শ লিপি)</option><option value="solaiman">SolaimanLipi (সোলাইমান লিপি)</option><option value="kalpurush">Kalpurush (কালপুরুষ)</option><option value="siyam">Siyam Rupali (সিয়াম রুপালি)</option><option value="hind">Hind Siliguri (হিন্দ শিলিগুড়ি)</option><option value="notoserif">Noto Serif Bengali (নোটো সেরিফ)</option><option value="tiro">Tiro Bangla (টিরো বাংলা)</option><option value="baloo">Baloo Da 2 (বালু দা)</option></select>
           <button class="btn ghost" onclick="copyPreview('reportPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="reportAiMsg"></div>
@@ -276,6 +292,7 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
           <button class="btn green" onclick="makeDraft('case')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
           <button class="btn" onclick="downloadPdf('case')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
           <button class="btn" onclick="downloadDoc('case')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
+          <select class="fontmini bn-font-select" onchange="setBnFont(this.value)" aria-label="বাংলা ফন্ট" title="বাংলা ফন্ট"><option value="nikosh">Nikosh (নিকোষ) — রিপোর্টের জন্য</option><option value="adorsho">AdorshoLipi (আদর্শ লিপি)</option><option value="solaiman">SolaimanLipi (সোলাইমান লিপি)</option><option value="kalpurush">Kalpurush (কালপুরুষ)</option><option value="siyam">Siyam Rupali (সিয়াম রুপালি)</option><option value="hind">Hind Siliguri (হিন্দ শিলিগুড়ি)</option><option value="notoserif">Noto Serif Bengali (নোটো সেরিফ)</option><option value="tiro">Tiro Bangla (টিরো বাংলা)</option><option value="baloo">Baloo Da 2 (বালু দা)</option></select>
           <button class="btn ghost" onclick="copyPreview('casePreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="caseAiMsg"></div>
@@ -318,6 +335,7 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
       <button class="btn ai-big" id="presentationAiBtn" onclick="generateAI('presentation')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
       <button class="btn green" onclick="makeOutline()" data-bn="স্লাইড রূপরেখা দেখুন" data-en="Preview Slide Outline">স্লাইড রূপরেখা দেখুন</button>
       <button class="btn" onclick="downloadPptx()" data-bn="📊 PowerPoint (.pptx) ডাউনলোড" data-en="📊 Download PowerPoint (.pptx)">📊 PowerPoint (.pptx) ডাউনলোড</button>
+      <select class="fontmini bn-font-select" onchange="setBnFont(this.value)" aria-label="বাংলা ফন্ট" title="বাংলা ফন্ট"><option value="nikosh">Nikosh (নিকোষ) — রিপোর্টের জন্য</option><option value="adorsho">AdorshoLipi (আদর্শ লিপি)</option><option value="solaiman">SolaimanLipi (সোলাইমান লিপি)</option><option value="kalpurush">Kalpurush (কালপুরুষ)</option><option value="siyam">Siyam Rupali (সিয়াম রুপালি)</option><option value="hind">Hind Siliguri (হিন্দ শিলিগুড়ি)</option><option value="notoserif">Noto Serif Bengali (নোটো সেরিফ)</option><option value="tiro">Tiro Bangla (টিরো বাংলা)</option><option value="baloo">Baloo Da 2 (বালু দা)</option></select>
       <button class="btn" onclick="downloadSlidesPdf()" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
       <button class="btn ghost" onclick="copyPreview('presentationPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
     </div>
@@ -364,6 +382,7 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
           <button class="btn green" onclick="makeTrainingDraft()" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
           <button class="btn" onclick="downloadPdf('training')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
           <button class="btn" onclick="downloadDoc('training')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
+          <select class="fontmini bn-font-select" onchange="setBnFont(this.value)" aria-label="বাংলা ফন্ট" title="বাংলা ফন্ট"><option value="nikosh">Nikosh (নিকোষ) — রিপোর্টের জন্য</option><option value="adorsho">AdorshoLipi (আদর্শ লিপি)</option><option value="solaiman">SolaimanLipi (সোলাইমান লিপি)</option><option value="kalpurush">Kalpurush (কালপুরুষ)</option><option value="siyam">Siyam Rupali (সিয়াম রুপালি)</option><option value="hind">Hind Siliguri (হিন্দ শিলিগুড়ি)</option><option value="notoserif">Noto Serif Bengali (নোটো সেরিফ)</option><option value="tiro">Tiro Bangla (টিরো বাংলা)</option><option value="baloo">Baloo Da 2 (বালু দা)</option></select>
           <button class="btn ghost" onclick="copyPreview('trainingPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="trainingAiMsg"></div>
@@ -471,6 +490,12 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
       <div class="aimsg" id="keyMsg"></div>
       <p style="color:var(--muted);font-size:14px;margin-top:14px" data-bn="ফ্রি key পেতে: aistudio.google.com-এ গিয়ে Gmail দিয়ে লগইন করুন → Get API key → Create API key → key কপি করে এখানে বসান। কার্ড লাগবে না।" data-en="To get a free key: go to aistudio.google.com, log in with Gmail → Get API key → Create API key → copy the key and paste it here. No card needed.">ফ্রি key পেতে: <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a>-এ গিয়ে Gmail দিয়ে লগইন করুন → Get API key → Create API key → key কপি করে এখানে বসান। কার্ড লাগবে না।</p>
     </div>
+    <div class="fontpick">
+      <label for="fontSelect">🔤 বাংলা ফন্ট</label>
+      <select id="fontSelect" class="bn-font-select" onchange="setBnFont(this.value)"><option value="nikosh">Nikosh (নিকোষ) — রিপোর্টের জন্য</option><option value="adorsho">AdorshoLipi (আদর্শ লিপি)</option><option value="solaiman">SolaimanLipi (সোলাইমান লিপি)</option><option value="kalpurush">Kalpurush (কালপুরুষ)</option><option value="siyam">Siyam Rupali (সিয়াম রুপালি)</option><option value="hind">Hind Siliguri (হিন্দ শিলিগুড়ি)</option><option value="notoserif">Noto Serif Bengali (নোটো সেরিফ)</option><option value="tiro">Tiro Bangla (টিরো বাংলা)</option><option value="baloo">Baloo Da 2 (বালু দা)</option></select>
+      <div class="fontpreview" id="fontPreview">সুশীলন — পেশাদার রিপোর্ট: মাঠ পর্যায়ের কার্যক্রম ও অর্জন ২০২৬</div>
+      <div style="flex-basis:100%;color:var(--muted);font-size:13.5px">পছন্দের ফন্ট পুরো সাইট, রিপোর্ট প্রিভিউ, Word ও PDF ডাউনলোডে ব্যবহার হবে এবং এই ব্রাউজারে সংরক্ষণ থাকবে। Sonar Bangla ও NikoshBAN webfont হিসেবে অনলাইনে পাওয়া যায়নি, তাই সেগুলো দেওয়া হয়নি।</div>
+    </div>
   </div>
 </section>
 </main>
@@ -534,6 +559,50 @@ function setLang(lang){
 }
 try{var savedLang=localStorage.getItem('prw-lang'); if(savedLang==='en') setLang('en');}catch(e){}
 
+/* ---------- Bangla fonts ---------- */
+var BANGLA_FONTS={
+  nikosh:{name:'Nikosh',stack:"'Nikosh','Noto Sans Bengali','Hind Siliguri',sans-serif"},
+  adorsho:{name:'AdorshoLipi',stack:"'AdorshoLipi','Adorsho Lipi','Nikosh','Noto Sans Bengali',sans-serif"},
+  solaiman:{name:'SolaimanLipi',stack:"'SolaimanLipi','Nikosh','Noto Sans Bengali',sans-serif"},
+  kalpurush:{name:'Kalpurush',stack:"'Kalpurush','Nikosh','Noto Sans Bengali',sans-serif"},
+  siyam:{name:'Siyam Rupali',stack:"'Siyam Rupali','SiyamRupali','Nikosh','Noto Sans Bengali',sans-serif"},
+  hind:{name:'Hind Siliguri',stack:"'Hind Siliguri','Nikosh','Noto Sans Bengali',sans-serif"},
+  notoserif:{name:'Noto Serif Bengali',stack:"'Noto Serif Bengali','Nikosh',serif"},
+  tiro:{name:'Tiro Bangla',stack:"'Tiro Bangla','Noto Serif Bengali','Nikosh',serif"},
+  baloo:{name:'Baloo Da 2',stack:"'Baloo Da 2','Hind Siliguri','Nikosh',sans-serif"}
+};
+var bnFontKey='nikosh';
+function bnFontStack(){return (BANGLA_FONTS[bnFontKey]||BANGLA_FONTS.nikosh).stack;}
+function bnHeadStack(){return "'Noto Serif Bengali',"+bnFontStack();}
+function applyBnFont(){
+  document.documentElement.style.setProperty('--bn-font',bnFontStack());
+  document.documentElement.style.setProperty('--bn-head',bnHeadStack());
+  document.querySelectorAll('.bn-font-select').forEach(function(sel){sel.value=bnFontKey;});
+  var pv=document.getElementById('fontPreview');if(pv)pv.style.fontFamily=bnFontStack();
+  document.querySelectorAll('.preview .doc').forEach(function(d){d.style.fontFamily=bnFontStack();});
+  if(typeof currentDeck!=='undefined'&&currentDeck&&document.getElementById('slideStage')){try{renderSlides(currentDeck);}catch(e){}}
+}
+function setBnFont(key){
+  if(!BANGLA_FONTS[key])key='nikosh';
+  bnFontKey=key;
+  try{localStorage.setItem('prw-bn-font',key);}catch(e){}
+  applyBnFont();
+  if(document.fonts&&document.fonts.load){document.fonts.load('16px "'+BANGLA_FONTS[key].name+'"','সুশীলন রিপোর্ট').catch(function(){});}
+}
+try{var savedFont=localStorage.getItem('prw-bn-font');if(savedFont&&BANGLA_FONTS[savedFont])bnFontKey=savedFont;}catch(e){}
+applyBnFont();
+async function ensureBnFontLoaded(){
+  try{
+    if(document.fonts&&document.fonts.load){
+      await Promise.all([
+        document.fonts.load('16px "'+BANGLA_FONTS[bnFontKey].name+'"','সুশীলন রিপোর্ট অর্জন'),
+        document.fonts.load('700 20px "Noto Serif Bengali"','সুশীলন রিপোর্ট')
+      ]);
+      await document.fonts.ready;
+    }
+  }catch(e){}
+}
+
 /* ---------- Beautiful document rendering ---------- */
 var DOC_GREEN='#063d2a', DOC_GREEN2='#0a5c3f', DOC_GOLD='#c9a227';
 var lastDoc={};
@@ -571,18 +640,18 @@ function markdownToHtml(text){
     if(h&&h[1].length<=2){
       secNo++;
       callout=isCallout(h[2]);
-      html+='<h2 style="color:'+DOC_GREEN+';font-size:19px;margin:28px 0 12px;padding:11px 14px;background:linear-gradient(90deg,#dcefe2,#f4f9f2);border-left:6px solid '+DOC_GOLD+';border-radius:0 12px 12px 0;line-height:1.45">'
+      html+='<h2 style="font-family:'+bnHeadStack()+';color:'+DOC_GREEN+';font-size:19px;margin:28px 0 12px;padding:11px 14px;background:linear-gradient(90deg,#dcefe2,#f4f9f2);border-left:6px solid '+DOC_GOLD+';border-radius:0 12px 12px 0;line-height:1.45">'
         +'<span style="display:inline-block;background:'+DOC_GREEN2+';color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-size:15px;margin-right:10px;vertical-align:middle;box-shadow:0 3px 8px rgba(6,61,42,.3)">'+secNo+'</span>'
         +inlineMd(h[2].replace(/^\d+[.)]\s*/,''))+'</h2>';
       i++;continue;
     }
     if(h){
-      html+='<h3 style="color:'+DOC_GREEN2+';font-size:16.5px;margin:18px 0 6px">'+inlineMd(h[2])+'</h3>';i++;continue;
+      html+='<h3 style="font-family:'+bnHeadStack()+';color:'+DOC_GREEN2+';font-size:16.5px;margin:18px 0 6px">'+inlineMd(h[2])+'</h3>';i++;continue;
     }
     if(numbered&&line.length<90&&!/^\d+[.)]\s+.{60,}/.test(line)&&i+1<lines.length&&lines[i+1].trim().length>40){
       secNo++;
       callout=isCallout(numbered[2]);
-      html+='<h2 style="color:'+DOC_GREEN+';font-size:19px;margin:28px 0 12px;padding:11px 14px;background:linear-gradient(90deg,#dcefe2,#f4f9f2);border-left:6px solid '+DOC_GOLD+';border-radius:0 12px 12px 0;line-height:1.45">'
+      html+='<h2 style="font-family:'+bnHeadStack()+';color:'+DOC_GREEN+';font-size:19px;margin:28px 0 12px;padding:11px 14px;background:linear-gradient(90deg,#dcefe2,#f4f9f2);border-left:6px solid '+DOC_GOLD+';border-radius:0 12px 12px 0;line-height:1.45">'
         +'<span style="display:inline-block;background:'+DOC_GREEN2+';color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-size:15px;margin-right:10px;vertical-align:middle;box-shadow:0 3px 8px rgba(6,61,42,.3)">'+secNo+'</span>'
         +inlineMd(numbered[2])+'</h2>';
       i++;continue;
@@ -614,12 +683,12 @@ function markdownToHtml(text){
 function docHtml(kind,title,bodyHtml){
   var kindLabel={report:'রিপোর্ট',case:'কেস স্টাডি',training:'স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'}[kind]||'রিপোর্ট';
   var infoRow=function(k,v){return '<tr><td style="background:#dcefe2;font-weight:700;color:#063d2a;border:1px solid #b9d2c0;padding:8px 12px;width:30%">'+k+'</td><td style="background:#f7fbf7;border:1px solid #b9d2c0;padding:8px 12px">'+v+'</td></tr>';};
-  return '<div class="doc" style="font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif;background:linear-gradient(180deg,#ffffff,#fbfdfb);color:#17251e">'
+  return '<div class="doc" style="font-family:'+bnFontStack()+';background:linear-gradient(180deg,#ffffff,#fbfdfb);color:#17251e">'
     +'<div style="position:relative;background:linear-gradient(135deg,#042e1f,#0a5c3f 60%,#0e7a52);color:#ffffff;padding:42px 42px 34px;border-bottom:7px solid '+DOC_GOLD+';overflow:hidden">'
     +'<div style="position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:#c9a227;opacity:.22"></div>'
     +'<div style="position:absolute;right:90px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:#ffffff;opacity:.10"></div>'
     +'<div style="position:relative;display:inline-block;background:#c9a227;color:#063d2a;font-weight:700;border-radius:999px;padding:4px 18px;font-size:13.5px;margin-bottom:16px">সুশীলন (Shushilan) • '+esc(kindLabel)+'</div>'
-    +'<h1 style="position:relative;font-size:30px;line-height:1.4;margin:0;color:#ffffff">'+esc(title||kindLabel)+'</h1>'
+    +'<h1 style="position:relative;font-family:'+bnHeadStack()+';font-size:30px;line-height:1.4;margin:0;color:#ffffff">'+esc(title||kindLabel)+'</h1>'
     +'<div style="position:relative;margin-top:18px;font-size:15px;color:#d8ecdf;line-height:1.8">প্রস্তুত করেছেন: <strong style="color:#ffffff">মোঃ আকবর হোসেন</strong> • ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন<br>তারিখ: '+esc(todayBn())+'</div>'
     +'</div>'
     +'<div style="padding:24px 40px 0"><table style="width:100%;border-collapse:collapse;font-size:14.5px;box-shadow:0 4px 14px rgba(6,61,42,.10)">'
@@ -687,7 +756,7 @@ function downloadDoc(kind){
   var d=ensureDoc(kind);if(!d)return;
   var names={report:'report.doc',case:'case-study.doc',training:'training-report.doc'};
   var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>'+esc(d.title)+'</title>'
-    +'<style>@page{margin:1.8cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.8}</style></head><body>'+d.html+'</body></html>';
+    +'<style>@page{margin:1.8cm}body{font-family:'+bnFontStack()+';line-height:1.8}h1,h2,h3{font-family:'+bnHeadStack()+'}</style></head><body>'+d.html.replace(/font-family:[^;"]+;/,'font-family:'+bnFontStack()+';')+'</body></html>';
   var blob=new Blob(['\ufeff'+doc],{type:'application/msword'});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=names[kind]||'document.doc';
@@ -726,8 +795,8 @@ async function downloadPdf(kind){
   var d=ensureDoc(kind);if(!d)return;
   showAiMsg(kind,'info','📄 PDF তৈরি হচ্ছে... সরাসরি ফাইল ডাউনলোড হবে, অপেক্ষা করুন।');
   try{
-    await loadPdfLibs();
-    var el=document.createElement('div');el.innerHTML=d.html;
+    await loadPdfLibs();await ensureBnFontLoaded();
+    var el=document.createElement('div');el.innerHTML=d.html;var docEl=el.querySelector('.doc');if(docEl)docEl.style.fontFamily=bnFontStack();
     el.style.cssText='width:794px;background:#ffffff';
     var canvas=await elementToCanvas(el,794);
     var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
@@ -810,7 +879,7 @@ function slideVisual(deck,idx,radius){
 }
 function slideHtml(deck,idx,forPrint){
   var s=deck.slides[idx],th=deck.theme;
-  var base='position:relative;width:100%;height:100%;overflow:hidden;font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif;'
+  var base='position:relative;width:100%;height:100%;overflow:hidden;font-family:'+bnFontStack()+';'
     +(forPrint?'width:1280px;height:720px;':'');
   if(idx===0){
     return '<div style="'+base+'background:'+th.primary+';color:#fff">'
@@ -891,7 +960,7 @@ async function downloadSlidesPdf(){
   var deck=ensureDeck();if(!deck)return;
   showAiMsg('presentation','info','📄 PDF তৈরি হচ্ছে... সরাসরি ফাইল ডাউনলোড হবে, অপেক্ষা করুন।');
   try{
-    await loadPdfLibs();
+    await loadPdfLibs();await ensureBnFontLoaded();
     var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'});
     for(var i=0;i<deck.slides.length;i++){
       var el=document.createElement('div');
