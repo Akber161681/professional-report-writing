@@ -129,6 +129,19 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
 .actions.top-actions .btn.ai-big{font-size:18px;padding:16px 30px;flex:1 1 220px;box-shadow:0 6px 18px rgba(201,162,39,.35)}
 @media(max-width:860px){.cols.gen-cols{display:flex;flex-direction:column}.cols.gen-cols>.gen-form{order:-1}}
 .keybox{background:#f2f8f4;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+
+/* --- Beautiful document + slides --- */
+.preview{padding:0;overflow:hidden;border:none;box-shadow:0 14px 40px rgba(6,61,42,.18)}
+.doc{background:#fff}
+.slidewrap{background:#e9efe9;padding:18px;border-radius:14px}
+.slide-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 14px 36px rgba(6,61,42,.28);background:#f7f5ee}
+.slide-nav{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0 10px;flex-wrap:wrap}
+.slide-nav .btn{padding:10px 22px}
+.slide-count{font-weight:700;color:var(--green);min-width:90px;text-align:center}
+.slide-thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+.slide-thumb{flex:none;width:118px;aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:7px;font-size:10.5px;line-height:1.35;overflow:hidden;text-align:left;font-family:inherit}
+.slide-thumb.active{border-color:var(--gold);box-shadow:0 4px 12px rgba(6,61,42,.25)}
+@media print{body{background:#fff}header.top,footer{display:none}}
 </style>
 </head>
 <body>
@@ -208,7 +221,8 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
         <div class="actions top-actions">
           <button class="btn ai-big" id="reportAiBtn" onclick="generateAI('report')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
           <button class="btn green" onclick="makeDraft('report')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('reportPreview','report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn" onclick="downloadPdf('report')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
+          <button class="btn" onclick="downloadDoc('report')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
           <button class="btn ghost" onclick="copyPreview('reportPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="reportAiMsg"></div>
@@ -257,7 +271,8 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
         <div class="actions top-actions">
           <button class="btn ai-big" id="caseAiBtn" onclick="generateAI('case')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
           <button class="btn green" onclick="makeDraft('case')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('casePreview','case-study.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn" onclick="downloadPdf('case')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
+          <button class="btn" onclick="downloadDoc('case')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
           <button class="btn ghost" onclick="copyPreview('casePreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="caseAiMsg"></div>
@@ -299,7 +314,8 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
     <div class="actions top-actions">
       <button class="btn ai-big" id="presentationAiBtn" onclick="generateAI('presentation')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
       <button class="btn green" onclick="makeOutline()" data-bn="স্লাইড রূপরেখা দেখুন" data-en="Preview Slide Outline">স্লাইড রূপরেখা দেখুন</button>
-      <button class="btn" onclick="downloadDoc('presentationPreview','presentation.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+      <button class="btn" onclick="downloadPptx()" data-bn="📊 PowerPoint (.pptx) ডাউনলোড" data-en="📊 Download PowerPoint (.pptx)">📊 PowerPoint (.pptx) ডাউনলোড</button>
+      <button class="btn" onclick="downloadSlidesPdf()" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
       <button class="btn ghost" onclick="copyPreview('presentationPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
     </div>
     <div class="aimsg" id="presentationAiMsg"></div>
@@ -343,7 +359,8 @@ input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacit
         <div class="actions top-actions">
           <button class="btn ai-big" id="trainingAiBtn" onclick="generateAI('training')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
           <button class="btn green" onclick="makeTrainingDraft()" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('trainingPreview','training-report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn" onclick="downloadPdf('training')" data-bn="📄 PDF ডাউনলোড" data-en="📄 Download PDF">📄 PDF ডাউনলোড</button>
+          <button class="btn" onclick="downloadDoc('training')" data-bn="📝 Word ডাউনলোড" data-en="📝 Download Word">📝 Word ডাউনলোড</button>
           <button class="btn ghost" onclick="copyPreview('trainingPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
         </div>
         <div class="aimsg" id="trainingAiMsg"></div>
@@ -514,107 +531,474 @@ function setLang(lang){
 }
 try{var savedLang=localStorage.getItem('prw-lang'); if(savedLang==='en') setLang('en');}catch(e){}
 
-function draftHtml(title, meta, sections, info, infoSectionIndex){
-  var html='<h1>'+esc(title||'শিরোনাম')+'</h1>';
-  html+='<div class="meta">'+esc(meta)+'</div>';
-  sections.forEach(function(s,i){
-    var name=Array.isArray(s)?s[0]+' ('+s[1]+')':s;
-    html+='<h3>'+(i+1)+'. '+esc(name)+'</h3>';
-    if(i===infoSectionIndex && info){ html+='<p>'+esc(info)+'</p>'; }
-    else if(i===0){ html+='<p>প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন।</p>'; }
-    else { html+='<p style="color:#5c6f65">[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]</p>'; }
-  });
+/* ---------- Beautiful document rendering ---------- */
+var DOC_GREEN='#063d2a', DOC_GREEN2='#0a5c3f', DOC_GOLD='#c9a227';
+var lastDoc={};
+function todayBn(){
+  try{return new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});}
+  catch(e){return new Date().toLocaleDateString();}
+}
+function inlineMd(t){
+  return esc(t)
+    .replace(/\*\*([^*]+)\*\*/g,'<strong style="color:#063d2a">$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+}
+function markdownToHtml(text){
+  var lines=String(text||'').replace(/\r/g,'').split('\n');
+  var html='', i=0, secNo=0;
+  function isTableRow(l){return /^\s*\|.*\|\s*$/.test(l);}
+  function isTableSep(l){return /^\s*\|?[\s:|-]+\|?\s*$/.test(l)&&l.indexOf('-')>=0;}
+  function cells(l){return l.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim();});}
+  while(i<lines.length){
+    var line=lines[i].trim();
+    if(!line){i++;continue;}
+    if(isTableRow(line)&&i+1<lines.length&&isTableSep(lines[i+1])){
+      var head=cells(line); i+=2; var rows=[];
+      while(i<lines.length&&isTableRow(lines[i])){rows.push(cells(lines[i]));i++;}
+      html+='<table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:15px">'
+        +'<tr>'+head.map(function(c){return '<th style="background:'+DOC_GREEN2+';color:#fff;border:1px solid #0a5c3f;padding:9px 11px;text-align:left">'+inlineMd(c)+'</th>';}).join('')+'</tr>'
+        +rows.map(function(r,ri){return '<tr style="background:'+(ri%2?'#f2f8f4':'#ffffff')+'">'+r.map(function(c){return '<td style="border:1px solid #cfddd2;padding:8px 11px;text-align:left">'+inlineMd(c)+'</td>';}).join('')+'</tr>';}).join('')
+        +'</table>';
+      continue;
+    }
+    var h=line.match(/^(#{1,4})\s+(.*)$/);
+    var numbered=line.match(/^(\d{1,2})[.)]\s+(.{3,90})$/);
+    if(h&&h[1].length<=2){
+      secNo++;
+      html+='<h2 style="color:'+DOC_GREEN+';font-size:19px;margin:26px 0 10px;padding-bottom:7px;border-bottom:3px solid '+DOC_GOLD+';line-height:1.45">'
+        +'<span style="display:inline-block;background:'+DOC_GREEN2+';color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:15px;margin-right:9px;vertical-align:middle">'+secNo+'</span>'
+        +inlineMd(h[2].replace(/^\d+[.)]\s*/,''))+'</h2>';
+      i++;continue;
+    }
+    if(h){
+      html+='<h3 style="color:'+DOC_GREEN2+';font-size:16.5px;margin:18px 0 6px">'+inlineMd(h[2])+'</h3>';i++;continue;
+    }
+    if(numbered&&line.length<90&&!/^\d+[.)]\s+.{60,}/.test(line)&&i+1<lines.length&&lines[i+1].trim().length>40){
+      secNo++;
+      html+='<h2 style="color:'+DOC_GREEN+';font-size:19px;margin:26px 0 10px;padding-bottom:7px;border-bottom:3px solid '+DOC_GOLD+';line-height:1.45">'
+        +'<span style="display:inline-block;background:'+DOC_GREEN2+';color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:15px;margin-right:9px;vertical-align:middle">'+secNo+'</span>'
+        +inlineMd(numbered[2])+'</h2>';
+      i++;continue;
+    }
+    if(/^[-*•]\s+/.test(line)){
+      html+='<ul style="margin:8px 0 14px 22px;padding:0">';
+      while(i<lines.length&&/^[-*•]\s+/.test(lines[i].trim())){
+        html+='<li style="margin:5px 0;line-height:1.75;font-size:15.5px">'+inlineMd(lines[i].trim().replace(/^[-*•]\s+/,''))+'</li>';i++;
+      }
+      html+='</ul>';continue;
+    }
+    if(/^\d+[.)]\s+/.test(line)){
+      html+='<ol style="margin:8px 0 14px 24px;padding:0">';
+      while(i<lines.length&&/^\d+[.)]\s+/.test(lines[i].trim())){
+        html+='<li style="margin:5px 0;line-height:1.75;font-size:15.5px">'+inlineMd(lines[i].trim().replace(/^\d+[.)]\s+/,''))+'</li>';i++;
+      }
+      html+='</ol>';continue;
+    }
+    if(/^>\s?/.test(line)){
+      html+='<blockquote style="border-left:5px solid '+DOC_GOLD+';background:#fff8e1;margin:14px 0;padding:13px 18px;font-style:italic;line-height:1.8;border-radius:0 12px 12px 0">'+inlineMd(line.replace(/^>\s?/,''))+'</blockquote>';i++;continue;
+    }
+    if(/^(-{3,}|\*{3,})$/.test(line)){html+='<hr style="border:none;border-top:2px solid #e3ecdf;margin:20px 0">';i++;continue;}
+    var para=[line];i++;
+    while(i<lines.length&&lines[i].trim()&&!/^(#{1,4}\s|[-*•]\s|\d+[.)]\s|>\s)/.test(lines[i].trim())&&!isTableRow(lines[i])){para.push(lines[i].trim());i++;}
+    html+='<p style="text-align:justify;line-height:1.9;font-size:15.5px;margin:0 0 13px;color:#1d2b23">'+inlineMd(para.join(' '))+'</p>';
+  }
   return html;
 }
-
-function makeDraft(kind){
-  var isReport = kind==='report';
-  var title = val(isReport?'reportTitle':'caseTitle');
-  var info = val(isReport?'reportInfo':'caseInfo');
-  var sections = isReport?REPORT_SECTIONS:CASE_SECTIONS;
-  var meta = 'সুশীলন (Shushilan)';
-  if(isReport){
-    var len=document.querySelector('input[name=reportLength]:checked');
-    meta += ' • দৈর্ঘ্য: '+(len?len.value:'স্ট্যান্ডার্ড (৪–৫ পৃষ্ঠা)');
-  }
-  var box=document.getElementById(isReport?'reportPreview':'casePreview');
-  box.innerHTML=draftHtml(title, meta, sections, info, isReport?2:1);
-  box.classList.add('show');
-  box.scrollIntoView({behavior:'smooth',block:'start'});
+function docHtml(kind,title,bodyHtml){
+  var kindLabel={report:'রিপোর্ট',case:'কেস স্টাডি',training:'স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'}[kind]||'রিপোর্ট';
+  return '<div class="doc" style="font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif;background:#ffffff;color:#17251e">'
+    +'<div style="background:linear-gradient(135deg,#063d2a,#0a5c3f 65%,#0e7a52);color:#ffffff;padding:38px 40px 30px;border-bottom:6px solid '+DOC_GOLD+'">'
+    +'<div style="display:inline-block;border:1.5px solid #e6c65a;color:#e6c65a;border-radius:999px;padding:3px 16px;font-size:13.5px;margin-bottom:14px">সুশীলন (Shushilan) • '+esc(kindLabel)+'</div>'
+    +'<h1 style="font-size:29px;line-height:1.4;margin:0;color:#ffffff">'+esc(title||kindLabel)+'</h1>'
+    +'<div style="margin-top:16px;font-size:15px;color:#d8ecdf;line-height:1.8">প্রস্তুত করেছেন: <strong style="color:#ffffff">মোঃ আকবর হোসেন</strong><br>ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন<br>তারিখ: '+esc(todayBn())+'</div>'
+    +'</div>'
+    +'<div style="padding:28px 40px 10px">'+bodyHtml+'</div>'
+    +'<div style="margin:24px 40px 0;border-top:3px solid '+DOC_GOLD+';padding:14px 0 26px;text-align:center;color:#5c6f65;font-size:13.5px">'
+    +'সুশীলন (Shushilan) • প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর • Professional Report Writing</div>'
+    +'</div>';
 }
-
-function makeTrainingDraft(){
-  var topic=val('trTopic'), num=val('trNumber');
-  var title='স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'+(num?' — '+num:'')+(topic?': '+topic:'');
-  var cover=[
-    ['প্রজেক্ট', val('trProject')||'সুশীলন'],
-    ['স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)', num||'—'],
-    ['প্রশিক্ষণের বিষয়', topic||'—'],
-    ['তারিখ', val('trDate')||'—'],
-    ['সময়', val('trTime')||'—'],
-    ['স্থান', val('trPlace')||'—'],
-    ['অংশগ্রহণকারী', val('trParticipants')||'—']
-  ];
-  var html='<h1>'+esc(title)+'</h1><div class="meta">সুশীলন (Shushilan)</div>';
-  TRAINING_SECTIONS.forEach(function(s,i){
-    html+='<h3>'+(i+1)+'. '+esc(s[0])+' ('+esc(s[1])+')</h3>';
-    if(i===0){
-      html+='<table>'+cover.map(function(r){return '<tr><th style="width:42%">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>';
-    } else if(i===4){
-      html+='<table><tr><th>পর্ব</th><th>সময়</th><th>আলোচ্য বিষয়</th></tr>'
-        +'<tr><td>প্রথম পর্ব</td><td>—</td><td>[বিষয় লিখুন]</td></tr>'
-        +'<tr><td>দ্বিতীয় পর্ব</td><td>—</td><td>[বিষয় লিখুন]</td></tr></table>';
-    } else if(i===1 && val('trInfo')){
-      html+='<p>'+esc(val('trInfo'))+'</p>';
-    } else if(i===11){
-      html+='<p>ছবি, সময়সূচি, প্রশ্নপত্র, সংবাদ/কাগজপত্র [সংযুক্তি প্রয়োজন]</p>';
-    } else {
-      html+='<p style="color:#5c6f65">[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]</p>';
-    }
+function renderDocument(kind,title,text){
+  var body=markdownToHtml(text);
+  var html=docHtml(kind,title,body);
+  lastDoc[kind]={title:title||AI_TITLES[kind],html:html,text:text};
+  var box=document.getElementById(AI_PREVIEW[kind]);
+  box.innerHTML=html;box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  return html;
+}
+function draftText(title,sections,info,infoSectionIndex){
+  var out=[];
+  sections.forEach(function(s,i){
+    var name=Array.isArray(s)?s[0]+' ('+s[1]+')':s;
+    out.push('## '+(i+1)+'. '+name);
+    if(i===infoSectionIndex&&info)out.push(info);
+    else if(i===0)out.push('প্রস্তুত করেছেন: মোঃ আকবর হোসেন, ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন।');
+    else out.push('[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]');
+    out.push('');
   });
-  var box=document.getElementById('trainingPreview');
-  box.innerHTML=html; box.classList.add('show');
-  box.scrollIntoView({behavior:'smooth',block:'start'});
+  return out.join('\n');
 }
-
-function makeOutline(){
-  var title=val('presTitle')||'প্রেজেন্টেশন';
-  var fileName=(uploadFiles.presentation||[]).map(function(f){return f.name;}).join(', ');
-  var info=val('presInfo');
-  var slides=[
-    ['শিরোনাম স্লাইড', title+' — সুশীলন'],
-    ['পটভূমি ও উদ্দেশ্য','কেন এই উপস্থাপনা, মূল উদ্দেশ্য কী'],
-    ['মূল কার্যক্রম','প্রধান কার্যক্রমসমূহ সংক্ষেপে'],
-    ['অর্জন ও ফলাফল','সংখ্যা ও ফলাফল চার্ট/ছবিসহ'],
-    ['চ্যালেঞ্জ','মাঠপর্যায়ের প্রধান চ্যালেঞ্জ'],
-    ['শিখন','অভিজ্ঞতা থেকে পাওয়া শিখন'],
-    ['সুপারিশ ও পরবর্তী পদক্ষেপ','আগামীর পরিকল্পনা'],
-    ['ধন্যবাদ','প্রশ্ন ও আলোচনা']
-  ];
-  var html='<div class="note">AI মালিকের সংস্করণে ডকুমেন্ট বিশ্লেষণ করে স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবি নিজে ঠিক করে। নিচে একটি সাধারণ রূপরেখা দেওয়া হলো।'
-    +(fileName?'<br><b>আপলোড করা ডকুমেন্ট:</b> '+esc(fileName):'')
-    +(info?'<br><b>মূল তথ্য:</b> '+esc(info):'')+'</div>';
-  html+='<div class="slideout">'+slides.map(function(s,i){
-    return '<div class="slide"><div class="hd">স্লাইড '+(i+1)+': '+esc(s[0])+'</div><div class="bd">'+esc(s[1])+'</div></div>';
-  }).join('')+'</div>';
-  document.getElementById('presOutline').innerHTML=html;
+function makeDraft(kind){
+  var isReport=kind==='report';
+  var title=val(isReport?'reportTitle':'caseTitle')||AI_TITLES[kind];
+  var info=val(isReport?'reportInfo':'caseInfo');
+  var sections=isReport?REPORT_SECTIONS:CASE_SECTIONS;
+  renderDocument(kind,title,draftText(title,sections,info,isReport?2:1));
 }
-
-function downloadDoc(previewId, filename){
-  var box=document.getElementById(previewId);
-  if(!box || !box.innerHTML.trim()){
-    alert('আগে "খসড়া তৈরি করুন" বাটনে চাপ দিয়ে খসড়া তৈরি করুন।');
-    return;
-  }
-  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>Document</title>'
-    +'<style>body{font-family:"Noto Sans Bengali",sans-serif;line-height:1.7}h1{text-align:center;color:#063d2a}h3{color:#0a5c3f}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px 10px;text-align:left}.meta{text-align:center;color:#555}</style></head><body>'
-    +box.innerHTML+'</body></html>';
+function makeTrainingDraft(){
+  var topic=val('trTopic'),num=val('trNumber');
+  var title='স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট'+(num?' — '+num:'')+(topic?': '+topic:'');
+  var cover=[['প্রজেক্ট',val('trProject')||'সুশীলন'],['স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)',num||'—'],['প্রশিক্ষণের বিষয়',topic||'—'],['তারিখ',val('trDate')||'—'],['সময়',val('trTime')||'—'],['স্থান',val('trPlace')||'—'],['অংশগ্রহণকারী',val('trParticipants')||'—']];
+  var out=[];
+  TRAINING_SECTIONS.forEach(function(s,i){
+    out.push('## '+(i+1)+'. '+s[0]+' ('+s[1]+')');
+    if(i===0){out.push('| বিষয় | তথ্য |');out.push('|---|---|');cover.forEach(function(r){out.push('| '+r[0]+' | '+r[1]+' |');});}
+    else if(i===4){out.push('| পর্ব | সময় | আলোচ্য বিষয় |');out.push('|---|---|---|');out.push('| প্রথম পর্ব | — | [বিষয় লিখুন] |');out.push('| দ্বিতীয় পর্ব | — | [বিষয় লিখুন] |');}
+    else if(i===1&&val('trInfo'))out.push(val('trInfo'));
+    else if(i===11)out.push('ছবি, সময়সূচি, প্রশ্নপত্র, সংবাদ/কাগজপত্র [সংযুক্তি প্রয়োজন]');
+    else out.push('[এই সেকশনে তথ্য অনুযায়ী বিস্তারিত লিখুন]');
+    out.push('');
+  });
+  renderDocument('training',title,out.join('\n'));
+}
+function ensureDoc(kind){
+  if(lastDoc[kind]&&lastDoc[kind].html)return lastDoc[kind];
+  alert('আগে "🤖 AI দিয়ে তৈরি করুন" অথবা "খসড়া তৈরি করুন" বাটনে চাপ দিয়ে তৈরি করুন, তারপর ডাউনলোড করুন।');
+  return null;
+}
+function downloadDoc(kind){
+  var d=ensureDoc(kind);if(!d)return;
+  var names={report:'report.doc',case:'case-study.doc',training:'training-report.doc'};
+  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>'+esc(d.title)+'</title>'
+    +'<style>@page{margin:1.8cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.8}</style></head><body>'+d.html+'</body></html>';
   var blob=new Blob(['\ufeff'+doc],{type:'application/msword'});
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download=filename;
-  document.body.appendChild(a); a.click(); a.remove();
+  a.href=URL.createObjectURL(blob);a.download=names[kind]||'document.doc';
+  document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
+function printHtml(title,inner,extraCss){
+  var w=window.open('','_blank');
+  if(!w){alert('PDF তৈরি করতে ব্রাউজারে popup অনুমতি দিন, তারপর আবার চাপুন।');return;}
+  w.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>'+esc(title)+'</title>'
+    +'<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    +(extraCss||'')+'</style></head><body>'+inner+'</body></html>');
+  w.document.close();w.focus();
+  setTimeout(function(){w.print();},450);
+}
+function downloadPdf(kind){
+  var d=ensureDoc(kind);if(!d)return;
+  printHtml(d.title,d.html,'');
+}
+
+/* ---------- Presentation slides ---------- */
+var currentDeck=null,currentSlide=0;
+function cleanHex(c,fallback){
+  c=String(c||'').trim();
+  return /^#[0-9a-fA-F]{6}$/.test(c)?c:fallback;
+}
+function parseDeck(text,fallbackTitle){
+  var t=String(text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  var start=t.indexOf('{'),end=t.lastIndexOf('}');
+  if(start>=0&&end>start){
+    try{
+      var j=JSON.parse(t.slice(start,end+1));
+      if(j&&Array.isArray(j.slides)&&j.slides.length){
+        var theme=j.theme||{};
+        return {title:String(j.title||fallbackTitle||'প্রেজেন্টেশন'),
+          theme:{primary:cleanHex(theme.primary,'#0b5136'),accent:cleanHex(theme.accent,'#c9a227'),bg:cleanHex(theme.bg,'#f7f5ee')},
+          slides:j.slides.slice(0,16).map(function(s){
+            return {title:String((s&&s.title)||'স্লাইড'),
+              bullets:Array.isArray(s&&s.bullets)?s.bullets.map(String).slice(0,7):[],
+              notes:String((s&&s.notes)||'')};
+          })};
+      }
+    }catch(e){}
+  }
+  /* fallback: split plain text by headings */
+  var slides=[],cur=null;
+  t.split('\n').forEach(function(raw){
+    var line=raw.trim();if(!line)return;
+    var h=line.match(/^#{1,3}\s+(.*)$/)||line.match(/^(?:স্লাইড|Slide)\s*\d+\s*[:.\-]\s*(.*)$/i);
+    if(h){cur={title:h[1].replace(/\*\*/g,''),bullets:[],notes:''};slides.push(cur);return;}
+    if(!cur){cur={title:fallbackTitle||'প্রেজেন্টেশন',bullets:[],notes:''};slides.push(cur);}
+    var b=line.replace(/^[-*•]\s+/,'').replace(/\*\*/g,'');
+    if(b&&cur.bullets.length<7)cur.bullets.push(b);
+  });
+  if(!slides.length)slides=[{title:fallbackTitle||'প্রেজেন্টেশন',bullets:[],notes:''}];
+  return {title:fallbackTitle||slides[0].title,theme:{primary:'#0b5136',accent:'#c9a227',bg:'#f7f5ee'},slides:slides.slice(0,16)};
+}
+function slideHtml(deck,idx,forPrint){
+  var s=deck.slides[idx],th=deck.theme;
+  var base='position:relative;width:100%;height:100%;overflow:hidden;font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif;'
+    +(forPrint?'page-break-after:always;width:297mm;height:167mm;':'');
+  if(idx===0){
+    return '<div style="'+base+'background:linear-gradient(135deg,'+th.primary+',#0e7a52);color:#fff">'
+      +'<div style="position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:'+th.accent+';opacity:.28"></div>'
+      +'<div style="position:absolute;left:0;bottom:0;width:100%;height:14px;background:'+th.accent+'"></div>'
+      +'<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:7% 9%">'
+      +'<div style="color:'+th.accent+';font-weight:700;font-size:clamp(13px,2vw,19px);letter-spacing:1px">সুশীলন (Shushilan)</div>'
+      +'<h1 style="font-size:clamp(26px,5vw,52px);line-height:1.3;margin:14px 0;color:#fff">'+esc(s.title||deck.title)+'</h1>'
+      +(s.bullets.length?'<div style="font-size:clamp(14px,2.2vw,21px);color:#e6f2e9;line-height:1.7">'+s.bullets.map(esc).join('<br>')+'</div>':'')
+      +'<div style="margin-top:26px;font-size:clamp(13px,2vw,18px);color:#d8ecdf">উপস্থাপক: <strong style="color:#fff">মোঃ আকবর হোসেন</strong> • ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন</div>'
+      +'</div></div>';
+  }
+  return '<div style="'+base+'background:'+th.bg+';color:#17251e">'
+    +'<div style="background:linear-gradient(90deg,'+th.primary+',#0e7a52);color:#fff;padding:4.5% 7% 3.5%;border-bottom:6px solid '+th.accent+'">'
+    +'<h2 style="font-size:clamp(20px,3.6vw,36px);line-height:1.35;margin:0;color:#fff">'+esc(s.title)+'</h2></div>'
+    +'<div style="position:absolute;right:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:'+th.accent+';opacity:.16"></div>'
+    +'<ul style="margin:0;padding:5% 9% 8% 12%;font-size:clamp(14px,2.4vw,24px);line-height:1.75">'
+    +s.bullets.map(function(b){return '<li style="margin:0 0 12px">'+inlineMd(b)+'</li>';}).join('')
+    +'</ul>'
+    +'<div style="position:absolute;left:7%;bottom:4%;font-size:13px;color:#5c6f65">সুশীলন • মোঃ আকবর হোসেন</div>'
+    +'<div style="position:absolute;right:5%;bottom:3.5%;background:'+th.primary+';color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700">'+(idx+1)+' / '+deck.slides.length+'</div>'
+    +'</div>';
+}
+function renderSlides(deck){
+  currentDeck=deck;currentSlide=0;
+  var box=document.getElementById('presentationPreview');
+  var thumbs=deck.slides.map(function(s,i){
+    var bg=i===0?deck.theme.primary:deck.theme.bg;
+    var fg=i===0?'#fff':'#17251e';
+    return '<button type="button" class="slide-thumb'+(i===0?' active':'')+'" data-slide="'+i+'" onclick="goSlide('+i+')" style="background:'+bg+';color:'+fg+';border-top:5px solid '+deck.theme.accent+'"><strong>'+(i+1)+'. '+esc(s.title)+'</strong></button>';
+  }).join('');
+  box.innerHTML='<div class="slidewrap"><div class="slide-stage" id="slideStage"></div>'
+    +'<div class="slide-nav"><button type="button" class="btn green" onclick="goSlide(currentSlide-1)">⬅ আগের স্লাইড</button>'
+    +'<span class="slide-count" id="slideCount"></span>'
+    +'<button type="button" class="btn green" onclick="goSlide(currentSlide+1)">পরের স্লাইড ➡</button></div>'
+    +'<div class="slide-thumbs" id="slideThumbs">'+thumbs+'</div>'
+    +'<div id="slideNotes" style="margin-top:10px"></div></div>';
+  box.classList.add('show');
+  goSlide(0);
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function goSlide(i){
+  if(!currentDeck)return;
+  currentSlide=Math.max(0,Math.min(currentDeck.slides.length-1,i));
+  document.getElementById('slideStage').innerHTML=slideHtml(currentDeck,currentSlide,false);
+  document.getElementById('slideCount').textContent='স্লাইড '+(currentSlide+1)+' / '+currentDeck.slides.length;
+  document.querySelectorAll('#slideThumbs .slide-thumb').forEach(function(el,j){el.classList.toggle('active',j===currentSlide);});
+  var notes=currentDeck.slides[currentSlide].notes;
+  document.getElementById('slideNotes').innerHTML=notes
+    ?'<div class="note gold" style="margin:0"><strong>বক্তার নোট:</strong> '+esc(notes)+'</div>':'';
+}
+function makeOutline(){
+  var title=val('presTitle')||'প্রেজেন্টেশন';
+  var info=val('presInfo');
+  var fileName=(uploadFiles.presentation||[]).map(function(f){return f.name;}).join(', ');
+  var infoBullets=info?info.split(/\n|।/).map(function(x){return x.trim();}).filter(Boolean).slice(0,5):[];
+  var deck={title:title,theme:{primary:'#0b5136',accent:'#c9a227',bg:'#f7f5ee'},slides:[
+    {title:title,bullets:['সুশীলন (Shushilan)'],notes:''},
+    {title:'পটভূমি ও উদ্দেশ্য',bullets:infoBullets.length?infoBullets:['কেন এই উপস্থাপনা','মূল উদ্দেশ্য কী'],notes:fileName?'আপলোড করা ডকুমেন্ট: '+fileName:''},
+    {title:'মূল কার্যক্রম',bullets:['প্রধান কার্যক্রমসমূহ সংক্ষেপে','মাঠপর্যায়ের কাজের বিবরণ'],notes:''},
+    {title:'অর্জন ও ফলাফল',bullets:['সংখ্যা ও ফলাফল','উপকারভোগীদের পরিবর্তন'],notes:''},
+    {title:'চ্যালেঞ্জ',bullets:['মাঠপর্যায়ের প্রধান চ্যালেঞ্জ','সমাধানে নেওয়া পদক্ষেপ'],notes:''},
+    {title:'শিখন ও সুপারিশ',bullets:['অভিজ্ঞতা থেকে পাওয়া শিখন','আগামীর পরিকল্পনা'],notes:''},
+    {title:'ধন্যবাদ',bullets:['প্রশ্ন ও আলোচনা'],notes:''}
+  ]};
+  renderSlides(deck);
+  showAiMsg('presentation','info','স্লাইড রূপরেখা তৈরি হয়েছে। আসল তথ্য দিয়ে সম্পূর্ণ স্লাইড বানাতে ফাইল আপলোড করে "🤖 AI দিয়ে তৈরি করুন" চাপুন, তারপর 📊 PowerPoint (.pptx) ডাউনলোড করুন।');
+}
+function ensureDeck(){
+  if(currentDeck&&currentDeck.slides&&currentDeck.slides.length)return currentDeck;
+  alert('আগে "🤖 AI দিয়ে তৈরি করুন" অথবা "স্লাইড রূপরেখা দেখুন" বাটনে চাপ দিয়ে স্লাইড তৈরি করুন, তারপর ডাউনলোড করুন।');
+  return null;
+}
+function downloadSlidesPdf(){
+  var deck=ensureDeck();if(!deck)return;
+  var inner=deck.slides.map(function(s,i){return slideHtml(deck,i,true);}).join('');
+  printHtml(deck.title,inner,'@page{size:A4 landscape;margin:0}');
+}
+function downloadPptx(){
+  var deck=ensureDeck();if(!deck)return;
+  var bytes=buildPptx(deck);
+  var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='presentation.pptx';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  showAiMsg('presentation','ok','✅ PowerPoint (.pptx) ফাইল ডাউনলোড হচ্ছে — '+deck.slides.length+'টি স্লাইডসহ।');
+}
+
+/*PPTX-START*/
+function xmlEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function hex6(c){return String(c||'#0b5136').replace('#','').toUpperCase();}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data;
+    var crc=crc32(data);
+    var head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint16(8,0,true);head.setUint16(10,0,true);head.setUint16(12,0x21,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+    head.setUint16(26,name.length,true);head.setUint16(28,0,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,0,true);cen.setUint16(14,0x21,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+data.length;
+  });
+  var centralSize=central.reduce(function(a,c){return a+c.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  var all=chunks.concat(central,[new Uint8Array(end.buffer)]);
+  var total=all.reduce(function(a,c){return a+c.length;},0),out=new Uint8Array(total),pos=0;
+  all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;
+}
+function pptxTextBox(id,name,x,y,cx,cy,paras){
+  var body=paras.map(function(p){
+    var runs=(p.runs||[{t:p.t||''}]).map(function(r){
+      return '<a:r><a:rPr lang="bn-BD" sz="'+(r.sz||p.sz||1800)+'"'+(r.b||p.b?' b="1"':'')+' dirty="0">'
+        +'<a:solidFill><a:srgbClr val="'+hex6(r.color||p.color||'#17251e')+'"/></a:solidFill>'
+        +'<a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:rPr>'
+        +'<a:t>'+xmlEsc(r.t)+'</a:t></a:r>';
+    }).join('');
+    return '<a:p><a:pPr algn="'+(p.algn||'l')+'" spcAft="'+(p.spcAft||600)+'">'
+      +(p.bullet?'<a:buClr><a:srgbClr val="'+hex6(p.bulletColor||'#c9a227')+'"/></a:buClr><a:buChar char="•"/>':'<a:buNone/>')
+      +'</a:pPr>'+runs+'</a:p>';
+  }).join('');
+  return '<p:sp><p:nvSpPr><p:cNvPr id="'+id+'" name="'+xmlEsc(name)+'"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+    +'<p:spPr><a:xfrm><a:off x="'+x+'" y="'+y+'"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm>'
+    +'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr>'
+    +'<p:txBody><a:bodyPr wrap="square"><a:normAutofit/></a:bodyPr><a:lstStyle/>'+body+'</p:txBody></p:sp>';
+}
+function pptxRect(id,name,x,y,cx,cy,fill){
+  return '<p:sp><p:nvSpPr><p:cNvPr id="'+id+'" name="'+xmlEsc(name)+'"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+    +'<p:spPr><a:xfrm><a:off x="'+x+'" y="'+y+'"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm>'
+    +'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+    +'<a:solidFill><a:srgbClr val="'+hex6(fill)+'"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
+    +'<p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>';
+}
+function pptxSlideXml(deck,idx){
+  var s=deck.slides[idx],th=deck.theme,W=12192000,H=6858000,shapes='';
+  if(idx===0){
+    shapes+=pptxRect(2,'Background',0,0,W,H,th.primary);
+    shapes+=pptxRect(3,'GoldBar',0,H-140000,W,140000,th.accent);
+    shapes+=pptxRect(4,'AccentBlock',W-2600000,0,2600000,900000,th.accent);
+    shapes+=pptxTextBox(5,'Org',900000,900000,10000000,600000,[{t:'সুশীলন (Shushilan)',sz:2000,b:1,color:th.accent}]);
+    shapes+=pptxTextBox(6,'Title',900000,1700000,10400000,2400000,[{t:s.title||deck.title,sz:4400,b:1,color:'#ffffff',spcAft:900}]);
+    if(s.bullets.length)shapes+=pptxTextBox(7,'Subtitle',900000,4200000,10400000,1200000,
+      s.bullets.map(function(b){return {t:b,sz:2200,color:'#e6f2e9',spcAft:400};}));
+    shapes+=pptxTextBox(8,'Presenter',900000,5600000,10400000,700000,
+      [{t:'উপস্থাপক: মোঃ আকবর হোসেন • ইউনিয়ন ফিল্ড ফ্যাসিলিটেটর, সুশীলন',sz:1800,color:'#d8ecdf'}]);
+  }else{
+    shapes+=pptxRect(2,'Background',0,0,W,H,th.bg);
+    shapes+=pptxRect(3,'TitleBar',0,0,W,1250000,th.primary);
+    shapes+=pptxRect(4,'GoldLine',0,1250000,W,90000,th.accent);
+    shapes+=pptxTextBox(5,'Title',700000,220000,10800000,900000,[{t:s.title,sz:3200,b:1,color:'#ffffff'}]);
+    shapes+=pptxTextBox(6,'Bullets',900000,1750000,10400000,4200000,
+      (s.bullets.length?s.bullets:['']).map(function(b){return {t:b,sz:2200,color:'#17251e',bullet:true,bulletColor:th.accent,spcAft:900};}));
+    shapes+=pptxTextBox(7,'Footer',700000,6250000,6000000,400000,[{t:'সুশীলন • মোঃ আকবর হোসেন',sz:1200,color:'#5c6f65'}]);
+    shapes+=pptxTextBox(8,'Number',10500000,6200000,1000000,400000,[{t:(idx+1)+' / '+deck.slides.length,sz:1400,b:1,color:th.primary,algn:'r'}]);
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    +'<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+    +'<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+    +'<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'
+    +shapes+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
+}
+function buildPptx(deck){
+  var n=deck.slides.length;
+  var slideOverrides='',sldIds='',presRels='';
+  for(var i=1;i<=n;i++){
+    slideOverrides+='<Override PartName="/ppt/slides/slide'+i+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';
+    sldIds+='<p:sldId id="'+(255+i)+'" r:id="rId'+(10+i)+'"/>';
+    presRels+='<Relationship Id="rId'+(10+i)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide'+i+'.xml"/>';
+  }
+  var files=[
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      +'<Default Extension="xml" ContentType="application/xml"/>'
+      +'<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>'
+      +slideOverrides
+      +'<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>'
+      +'<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>'
+      +'<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>'
+      +'<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>'
+      +'<Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>'
+      +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+      +'<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+      +'</Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>'
+      +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+      +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
+      +'</Relationships>'},
+    {name:'docProps/core.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+      +'<dc:title>'+xmlEsc(deck.title)+'</dc:title><dc:creator>মোঃ আকবর হোসেন</dc:creator></cp:coreProperties>'},
+    {name:'docProps/app.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
+      +'<Application>Professional Report Writing</Application><Slides>'+n+'</Slides></Properties>'},
+    {name:'ppt/presentation.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+      +'<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>'
+      +'<p:sldIdLst>'+sldIds+'</p:sldIdLst>'
+      +'<p:sldSz cx="12192000" cy="6858000" type="screen16x9"/><p:notesSz cx="6858000" cy="9144000"/>'
+      +'<p:defaultTextStyle><a:defPPr><a:defRPr lang="bn-BD"/></a:defPPr></p:defaultTextStyle></p:presentation>'},
+    {name:'ppt/_rels/presentation.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>'
+      +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>'
+      +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>'
+      +'<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps" Target="viewProps.xml"/>'
+      +presRels+'</Relationships>'},
+    {name:'ppt/presProps.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:showPr showNarration="1"/></p:presentationPr>'},
+    {name:'ppt/viewProps.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" lastView="sldView"><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:slideViewPr><p:cSldViewPr><p:cViewPr varScale="1"><p:scale><a:sx n="100" d="100"/><a:sy n="100" d="100"/></p:scale><p:origin x="0" y="0"/></p:cViewPr><p:guideLst><p:guide orient="horz" pos="2160"/><p:guide pos="2880"/></p:guideLst></p:cSldViewPr></p:slideViewPr></p:viewPr>'},
+    {name:'ppt/theme/theme1.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Shushilan"><a:themeElements>'
+      +'<a:clrScheme name="Shushilan"><a:dk1><a:srgbClr val="17251E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>'
+      +'<a:dk2><a:srgbClr val="063D2A"/></a:dk2><a:lt2><a:srgbClr val="F7F5EE"/></a:lt2>'
+      +'<a:accent1><a:srgbClr val="'+hex6(deck.theme.primary)+'"/></a:accent1><a:accent2><a:srgbClr val="'+hex6(deck.theme.accent)+'"/></a:accent2>'
+      +'<a:accent3><a:srgbClr val="0E7A52"/></a:accent3><a:accent4><a:srgbClr val="5C6F65"/></a:accent4>'
+      +'<a:accent5><a:srgbClr val="E6C65A"/></a:accent5><a:accent6><a:srgbClr val="B3261E"/></a:accent6>'
+      +'<a:hlink><a:srgbClr val="0A5C3F"/></a:hlink><a:folHlink><a:srgbClr val="063D2A"/></a:folHlink></a:clrScheme>'
+      +'<a:fontScheme name="Shushilan"><a:majorFont><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:majorFont>'
+      +'<a:minorFont><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:minorFont></a:fontScheme>'
+      +'<a:fmtScheme name="Shushilan"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>'
+      +'<a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>'
+      +'<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>'
+      +'<a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>'
+      +'</a:themeElements></a:theme>'},
+    {name:'ppt/slideMasters/slideMaster1.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+      +'<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="'+hex6(deck.theme.bg)+'"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'
+      +'<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+      +'<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>'
+      +'<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
+      +'<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>'
+      +'<p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr sz="3200" b="1"><a:solidFill><a:srgbClr val="'+hex6(deck.theme.primary)+'"/></a:solidFill><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:defRPr></a:lvl1pPr></p:titleStyle>'
+      +'<p:bodyStyle><a:lvl1pPr><a:defRPr sz="2200"><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:defRPr></a:lvl1pPr></p:bodyStyle>'
+      +'<p:otherStyle><a:lvl1pPr><a:defRPr sz="1800"><a:latin typeface="Noto Sans Bengali"/><a:cs typeface="Noto Sans Bengali"/></a:defRPr></a:lvl1pPr></p:otherStyle></p:txStyles></p:sldMaster>'},
+    {name:'ppt/slideMasters/_rels/slideMaster1.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'
+      +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>'},
+    {name:'ppt/slideLayouts/slideLayout1.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">'
+      +'<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+      +'<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>'
+      +'<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>'},
+    {name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>'}
+  ];
+  for(var j=0;j<n;j++){
+    files.push({name:'ppt/slides/slide'+(j+1)+'.xml',data:pptxSlideXml(deck,j)});
+    files.push({name:'ppt/slides/_rels/slide'+(j+1)+'.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>'});
+  }
+  return zipStore(files);
+}
+/*PPTX-END*/
 
 /* ---------- Staff Corner ---------- */
 var NUMERIC_SECTIONS = [
@@ -919,8 +1303,10 @@ function aiPrompt(kind){
       +'\nলিখিত তথ্য:\n'+(val('trInfo')||'(নেই — আপলোড করা ফাইল থেকে নাও)');
   }
   /* presentation */
-  return common+'প্রেজেন্টেশন তৈরি করো। কোনো নির্দিষ্ট স্লাইড কাঠামো চাপিয়ে দেওয়া হয়নি — আপলোড করা ডকুমেন্ট/তথ্য নিজে বিশ্লেষণ করে তুমিই ঠিক করো কয়টি স্লাইড লাগবে, কোন স্লাইডে কোন তথ্য যাবে, কোন রং/থিম পেশাদার ও সুন্দর হবে এবং কোন স্লাইডে কী ছবি/চার্ট মানানসই হবে। '
-    +'আউটপুট স্লাইড অনুযায়ী দাও: প্রতিটি স্লাইডের শিরোনাম, বুলেট পয়েন্ট, বক্তার নোট (speaker notes), এবং ওই স্লাইডের রং ও ছবি/চার্টের পরামর্শ। প্রথমে পুরো প্রেজেন্টেশনের থিম/রং পরিকল্পনা এক লাইনে বলো।'
+  return common+'প্রেজেন্টেশন তৈরি করো। কোনো নির্দিষ্ট স্লাইড কাঠামো চাপিয়ে দেওয়া হয়নি — আপলোড করা ডকুমেন্ট/তথ্য নিজে বিশ্লেষণ করে তুমিই ঠিক করো ৬ থেকে ১২টি স্লাইডের মধ্যে কয়টি লাগবে, কোন স্লাইডে কোন তথ্য যাবে এবং কোন রং/থিম পেশাদার ও সুন্দর হবে। '
+    +'আউটপুটে শুধুমাত্র নিচের আকারের বৈধ JSON দাও, JSON-এর বাইরে কোনো লেখা, ব্যাখ্যা বা code fence দেবে না:\n'
+    +'{"title":"প্রেজেন্টেশনের শিরোনাম","theme":{"primary":"#0b5136","accent":"#c9a227","bg":"#f7f5ee"},"slides":[{"title":"স্লাইডের শিরোনাম","bullets":["সংক্ষিপ্ত বুলেট ১","বুলেট ২"],"notes":"বক্তার নোট"}]}\n'
+    +'প্রথম স্লাইড হবে শিরোনাম স্লাইড। প্রতিটি content স্লাইডে ৩-৬টি সংক্ষিপ্ত বুলেট রাখো, লম্বা অনুচ্ছেদ নয়। theme-এর রং বিষয় অনুযায়ী পেশাদারভাবে বেছে নাও (primary গাঢ় রং, accent উজ্জ্বল, bg হালকা)।'
     +'\nশিরোনাম: '+(val('presTitle')||'(তথ্য থেকে উপযুক্ত শিরোনাম দাও)')
     +'\nলিখিত তথ্য:\n'+(val('presInfo')||'(নেই — আপলোড করা ফাইল থেকে নাও)');
 }
@@ -1077,17 +1463,22 @@ async function generateAI(kind){
       }
       return;
     }
-    var box=document.getElementById(AI_PREVIEW[kind]);
-    box.innerHTML='<h1>'+esc(AI_TITLES[kind])+'</h1><div class="meta">সুশীলন (Shushilan) • AI দিয়ে তৈরি</div>'
-      +'<div class="ai-text">'+esc(out)+'</div>';
-    box.classList.add('show');
-    var done='✅ AI দিয়ে তৈরি হয়ে গেছে। নিচে দেখুন, Word ডাউনলোড বা কপি করতে পারবেন।';
+    if(kind==='presentation'){
+      var deck=parseDeck(out, val('presTitle')||'প্রেজেন্টেশন');
+      renderSlides(deck);
+    }else{
+      var titleEl={report:val('reportTitle'),case:val('caseTitle'),training:val('trTopic')}[kind];
+      var firstHead=out.match(/^#{1,2}\s+(.+)$/m);
+      renderDocument(kind, titleEl||(firstHead?firstHead[1].replace(/\*\*/g,''):AI_TITLES[kind]), out);
+    }
+    var done=kind==='presentation'
+      ?'✅ AI স্লাইড তৈরি হয়ে গেছে। নিচে স্লাইড দেখুন, 📊 PowerPoint (.pptx) বা 📄 PDF ডাউনলোড করুন।'
+      :'✅ AI দিয়ে তৈরি হয়ে গেছে। নিচে সুন্দর ডকুমেন্ট আকারে দেখুন, 📄 PDF বা 📝 Word ডাউনলোড করুন।';
     if(notes.length){
       done+=' তবে এই ফাইলগুলোর ভেতরের লেখা সরাসরি পড়া যায়নি: '+notes.join(', ')
         +' — ভালো ফলাফলের জন্য এগুলো PDF করে দিন অথবা লেখাটা তথ্যের ঘরে পেস্ট করুন।';
     }
     showAiMsg(kind,'ok',done);
-    box.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){
     showAiMsg(kind,'err','❌ AI তৈরি করা যায়নি — ফাইল পড়তে বা সংযোগে সমস্যা হয়েছে। ইন্টারনেট সংযোগ দেখুন, ফাইল আবার বেছে নিন, তারপর আবার চেষ্টা করুন।\n('+(err&&err.message?err.message:err)+')');
   }finally{
