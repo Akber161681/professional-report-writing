@@ -117,6 +117,17 @@ footer b{color:#fff}
 .aimsg.ok{display:block;background:#e6f4ea;border:1px solid #a8dab5;color:#14532d}
 .aimsg.info{display:block;background:#fff7e0;border:1px solid #ecd28a;color:#6b5410}
 .preview .ai-text{white-space:pre-wrap;line-height:1.75;font-size:15.5px}
+
+.gen-hint{background:#fff8e1;border:1.5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:15.5px;font-weight:600;color:var(--green);margin:0 0 14px;line-height:1.7}
+.keynotice{display:none;background:#fdecea;border:1.5px solid var(--red);border-radius:12px;padding:12px 16px;font-size:15.5px;font-weight:600;color:#7a1712;margin:0 0 16px;align-items:center;gap:12px;flex-wrap:wrap}
+.keynotice.show{display:flex}
+.keynotice .btn{padding:9px 18px;font-size:14.5px}
+input.gen-upload,input.hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.pickbtn{display:block;width:100%;font-size:18px;padding:16px 20px;border-radius:12px;margin-top:6px}
+.filelist li{background:#e6f4ea;border:1.5px solid var(--green3);font-weight:600;color:#0b4d33}
+.actions.top-actions{margin-top:14px}
+.actions.top-actions .btn.ai-big{font-size:18px;padding:16px 30px;flex:1 1 220px;box-shadow:0 6px 18px rgba(201,162,39,.35)}
+@media(max-width:860px){.cols.gen-cols{display:flex;flex-direction:column}.cols.gen-cols>.gen-form{order:-1}}
 .keybox{background:#f2f8f4;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
 </style>
 </head>
@@ -175,39 +186,44 @@ footer b{color:#fff}
   <div class="panel">
     <h2 data-bn="📄 রিপোর্ট" data-en="📄 Report">📄 রিপোর্ট</h2>
     <p class="sub" data-bn="স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট তৈরি করুন।" data-en="Prepare a professional report in the standard NGO structure.">স্ট্যান্ডার্ড NGO কাঠামোতে পেশাদার রিপোর্ট তৈরি করুন।</p>
-    <div class="cols">
+    <div class="gen-hint"><span data-bn="১) ফাইল আপলোড করুন অথবা তথ্য লিখুন" data-en="1) Upload a file or write the information">১) ফাইল আপলোড করুন অথবা তথ্য লিখুন</span> &nbsp;➜&nbsp; <span data-bn="২) 🤖 AI দিয়ে তৈরি করুন চাপুন" data-en="2) Press 🤖 Generate with AI">২) 🤖 AI দিয়ে তৈরি করুন চাপুন</span> &nbsp;➜&nbsp; <span data-bn="৩) ডাউনলোড করুন" data-en="3) Download">৩) ডাউনলোড করুন</span></div>
+    <div class="keynotice"><span data-bn="⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান" data-en="⚠️ To generate with AI, first add your Gemini API key in Settings">⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান</span><button type="button" class="btn green" onclick="showView('settings')" data-bn="⚙️ সেটিংসে যান" data-en="⚙️ Go to Settings">⚙️ সেটিংসে যান</button></div>
+        <div class="cols gen-cols">
       <div>
         <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)" data-en="Standard Structure (10 sections)">স্ট্যান্ডার্ড কাঠামো (১০ সেকশন)</h3>
         <ol class="structure" id="reportStructure"></ol>
         <div class="note" data-bn="ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write information and press "Generate with AI" — AI will analyse and prepare the full report (active voice, Bangla/English). First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা তথ্য লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI বিশ্লেষণ করে সম্পূর্ণ রিপোর্ট তৈরি করবে (active voice, বাংলা/English)। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
       </div>
-      <div>
+      <div class="gen-form">
         <label class="f" data-bn="রিপোর্টের শিরোনাম" data-en="Report Title">রিপোর্টের শিরোনাম</label>
         <input type="text" id="reportTitle" placeholder="যেমন: মাসিক অগ্রগতি রিপোর্ট — ডিসেম্বর ২০২৬">
+        <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
+        <div class="uploadbox">
+          <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
+          <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
+          <input type="file" id="reportFiles" class="gen-upload" data-kind="report" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('report',this)">
+          <button type="button" class="btn green pickbtn" onclick="document.getElementById('reportFiles').click()" data-bn="📎 ফাইল বেছে নিন" data-en="📎 Choose files">📎 ফাইল বেছে নিন</button>
+          <ul class="filelist" id="reportFileList"></ul>
+        </div>
+        <div class="actions top-actions">
+          <button class="btn ai-big" id="reportAiBtn" onclick="generateAI('report')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
+          <button class="btn green" onclick="makeDraft('report')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('reportPreview','report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn ghost" onclick="copyPreview('reportPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
+        </div>
+        <div class="aimsg" id="reportAiMsg"></div>
         <label class="f" data-bn="রিপোর্টের দৈর্ঘ্য" data-en="Report Length">রিপোর্টের দৈর্ঘ্য</label>
         <div class="lengths">
           <label><input type="radio" name="reportLength" value="ছোট (১–৩ পৃষ্ঠা)"><span data-bn="ছোট" data-en="Short">ছোট</span><br>1–3 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
           <label><input type="radio" name="reportLength" value="স্ট্যান্ডার্ড (৪–৫ পৃষ্ঠা)" checked><span data-bn="স্ট্যান্ডার্ড" data-en="Standard">স্ট্যান্ডার্ড</span><br>4–5 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
           <label><input type="radio" name="reportLength" value="বিস্তারিত (৭–৮ পৃষ্ঠা)"><span data-bn="বিস্তারিত" data-en="Detailed">বিস্তারিত</span><br>7–8 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
         </div>
-        <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
-        <div class="uploadbox">
-          <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
-          <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
-          <input type="file" id="reportFiles" class="gen-upload" data-kind="report" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('report',this)">
-          <ul class="filelist" id="reportFileList"></ul>
-        </div>
+
         <label class="f" data-bn="তৈরির ভাষা" data-en="Output language">তৈরির ভাষা</label>
         <select id="reportLang"><option value="bn" selected>বাংলা</option><option value="en">English</option></select>
         <label class="f" data-bn="তথ্য / বিবরণ লিখুন" data-en="Write information / details">তথ্য / বিবরণ লিখুন</label>
         <textarea id="reportInfo" placeholder="কার্যক্রম, অর্জন, সংখ্যা, চ্যালেঞ্জ — যা যা রিপোর্টে থাকবে এখানে লিখুন..."></textarea>
-<div class="actions">
-          <button class="btn" id="reportAiBtn" onclick="generateAI('report')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
-          <button class="btn green" onclick="makeDraft('report')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('reportPreview','report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
-          <button class="btn ghost" onclick="copyPreview('reportPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
-        </div>
-        <div class="aimsg" id="reportAiMsg"></div>
+
       </div>
     </div>
     <div class="preview" id="reportPreview"></div>
@@ -219,13 +235,15 @@ footer b{color:#fff}
   <div class="panel">
     <h2 data-bn="🌱 কেস স্টাডি" data-en="🌱 Case Study">🌱 কেস স্টাডি</h2>
     <p class="sub" data-bn="উপকারভোগীর পরিবর্তনের গল্প স্ট্যান্ডার্ড কাঠামোতে সাজান।" data-en="Present a beneficiary's story of change in the standard structure.">উপকারভোগীর পরিবর্তনের গল্প স্ট্যান্ডার্ড কাঠামোতে সাজান।</p>
-    <div class="cols">
+    <div class="gen-hint"><span data-bn="১) ফাইল আপলোড করুন অথবা তথ্য লিখুন" data-en="1) Upload a file or write the information">১) ফাইল আপলোড করুন অথবা তথ্য লিখুন</span> &nbsp;➜&nbsp; <span data-bn="২) 🤖 AI দিয়ে তৈরি করুন চাপুন" data-en="2) Press 🤖 Generate with AI">২) 🤖 AI দিয়ে তৈরি করুন চাপুন</span> &nbsp;➜&nbsp; <span data-bn="৩) ডাউনলোড করুন" data-en="3) Download">৩) ডাউনলোড করুন</span></div>
+    <div class="keynotice"><span data-bn="⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান" data-en="⚠️ To generate with AI, first add your Gemini API key in Settings">⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান</span><button type="button" class="btn green" onclick="showView('settings')" data-bn="⚙️ সেটিংসে যান" data-en="⚙️ Go to Settings">⚙️ সেটিংসে যান</button></div>
+        <div class="cols gen-cols">
       <div>
         <h3 style="color:var(--green);margin-bottom:10px" data-bn="স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)" data-en="Standard Structure (9 sections)">স্ট্যান্ডার্ড কাঠামো (৯ সেকশন)</h3>
         <ol class="structure" id="caseStructure"></ol>
         <div class="note" data-bn="ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files or write the story and press "Generate with AI". First add your free Gemini API key in Settings.">ফাইল আপলোড করে বা গল্প লিখে "AI দিয়ে তৈরি করুন" চাপলেই AI সম্পূর্ণ কেস স্টাডি তৈরি করবে। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
       </div>
-      <div>
+      <div class="gen-form">
         <label class="f" data-bn="কেস স্টাডির শিরোনাম" data-en="Case Study Title">কেস স্টাডির শিরোনাম</label>
         <input type="text" id="caseTitle" placeholder="যেমন: রহিমার ঘুরে দাঁড়ানোর গল্প">
         <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
@@ -233,8 +251,16 @@ footer b{color:#fff}
           <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
           <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
           <input type="file" id="caseFiles" class="gen-upload" data-kind="case" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('case',this)">
+          <button type="button" class="btn green pickbtn" onclick="document.getElementById('caseFiles').click()" data-bn="📎 ফাইল বেছে নিন" data-en="📎 Choose files">📎 ফাইল বেছে নিন</button>
           <ul class="filelist" id="caseFileList"></ul>
         </div>
+        <div class="actions top-actions">
+          <button class="btn ai-big" id="caseAiBtn" onclick="generateAI('case')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
+          <button class="btn green" onclick="makeDraft('case')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('casePreview','case-study.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn ghost" onclick="copyPreview('casePreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
+        </div>
+        <div class="aimsg" id="caseAiMsg"></div>
         <label class="f" data-bn="দৈর্ঘ্য" data-en="Length">দৈর্ঘ্য</label>
         <div class="lengths">
           <label><input type="radio" name="caseLength" value="ছোট (১–৩ পৃষ্ঠা)"><span data-bn="ছোট" data-en="Short">ছোট</span><br>1–3 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
@@ -245,13 +271,7 @@ footer b{color:#fff}
         <select id="caseLang"><option value="bn" selected>বাংলা</option><option value="en">English</option></select>
         <label class="f" data-bn="তথ্য / গল্পের বিবরণ লিখুন" data-en="Write information / story details">তথ্য / গল্পের বিবরণ লিখুন</label>
         <textarea id="caseInfo" placeholder="উপকারভোগীর পটভূমি, সমস্যা, সহায়তা, পরিবর্তন, তার নিজের বক্তব্য..."></textarea>
-<div class="actions">
-          <button class="btn" id="caseAiBtn" onclick="generateAI('case')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
-          <button class="btn green" onclick="makeDraft('case')" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('casePreview','case-study.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
-          <button class="btn ghost" onclick="copyPreview('casePreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
-        </div>
-        <div class="aimsg" id="caseAiMsg"></div>
+
       </div>
     </div>
     <div class="preview" id="casePreview"></div>
@@ -263,7 +283,9 @@ footer b{color:#fff}
   <div class="panel">
     <h2 data-bn="📊 প্রেজেন্টেশন" data-en="📊 Presentation">📊 প্রেজেন্টেশন</h2>
     <p class="sub" data-bn="ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।" data-en="Upload a document and AI analyses it to decide how many slides are needed, what goes on each slide, and which colours and images fit best.">ডকুমেন্ট আপলোড করলেই AI নিজে বিশ্লেষণ করে ঠিক করে কয়টি স্লাইড লাগবে, কোন স্লাইডে কী থাকবে, কোন রং ও ছবি মানানসই হবে।</p>
-    <div class="note gold" data-bn="ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files and press "Generate with AI" — AI analyses the document and prepares the full slide-by-slide presentation with colours and image suggestions. First add your free Gemini API key in Settings.">ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
+    <div class="gen-hint"><span data-bn="১) ফাইল আপলোড করুন অথবা তথ্য লিখুন" data-en="1) Upload a file or write the information">১) ফাইল আপলোড করুন অথবা তথ্য লিখুন</span> &nbsp;➜&nbsp; <span data-bn="২) 🤖 AI দিয়ে তৈরি করুন চাপুন" data-en="2) Press 🤖 Generate with AI">২) 🤖 AI দিয়ে তৈরি করুন চাপুন</span> &nbsp;➜&nbsp; <span data-bn="৩) ডাউনলোড করুন" data-en="3) Download">৩) ডাউনলোড করুন</span></div>
+    <div class="keynotice"><span data-bn="⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান" data-en="⚠️ To generate with AI, first add your Gemini API key in Settings">⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান</span><button type="button" class="btn green" onclick="showView('settings')" data-bn="⚙️ সেটিংসে যান" data-en="⚙️ Go to Settings">⚙️ সেটিংসে যান</button></div>
+        <div class="note gold" data-bn="ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।" data-en="Upload files and press "Generate with AI" — AI analyses the document and prepares the full slide-by-slide presentation with colours and image suggestions. First add your free Gemini API key in Settings.">ফাইল আপলোড করে "AI দিয়ে তৈরি করুন" চাপলেই AI ডকুমেন্ট বিশ্লেষণ করে স্লাইড অনুযায়ী সম্পূর্ণ প্রেজেন্টেশন সাজিয়ে দেবে — স্লাইডের সংখ্যা, বিষয়বস্তু, রং ও ছবির পরামর্শসহ। প্রথমবার সেটিংসে নিজের ফ্রি Gemini API key বসাতে হবে।</div>
     <label class="f" data-bn="প্রেজেন্টেশনের শিরোনাম" data-en="Presentation Title">প্রেজেন্টেশনের শিরোনাম</label>
     <input type="text" id="presTitle" placeholder="যেমন: বার্ষিক অগ্রগতি উপস্থাপনা ২০২৬">
     <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
@@ -271,19 +293,21 @@ footer b{color:#fff}
           <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
           <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
           <input type="file" id="presentationFiles" class="gen-upload" data-kind="presentation" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('presentation',this)">
+          <button type="button" class="btn green pickbtn" onclick="document.getElementById('presentationFiles').click()" data-bn="📎 ফাইল বেছে নিন" data-en="📎 Choose files">📎 ফাইল বেছে নিন</button>
           <ul class="filelist" id="presentationFileList"></ul>
         </div>
-    <label class="f" data-bn="তৈরির ভাষা" data-en="Output language">তৈরির ভাষা</label>
-        <select id="presentationLang"><option value="bn" selected>বাংলা</option><option value="en">English</option></select>
-    <label class="f" data-bn="অথবা মূল তথ্য লিখুন" data-en="Or write the key information">অথবা মূল তথ্য লিখুন</label>
-    <textarea id="presInfo" placeholder="প্রেজেন্টেশনে যে মূল বিষয়গুলো থাকবে..."></textarea>
-    <div class="actions">
-      <button class="btn" id="presentationAiBtn" onclick="generateAI('presentation')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
+    <div class="actions top-actions">
+      <button class="btn ai-big" id="presentationAiBtn" onclick="generateAI('presentation')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
       <button class="btn green" onclick="makeOutline()" data-bn="স্লাইড রূপরেখা দেখুন" data-en="Preview Slide Outline">স্লাইড রূপরেখা দেখুন</button>
       <button class="btn" onclick="downloadDoc('presentationPreview','presentation.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
       <button class="btn ghost" onclick="copyPreview('presentationPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
     </div>
     <div class="aimsg" id="presentationAiMsg"></div>
+    <label class="f" data-bn="তৈরির ভাষা" data-en="Output language">তৈরির ভাষা</label>
+        <select id="presentationLang"><option value="bn" selected>বাংলা</option><option value="en">English</option></select>
+    <label class="f" data-bn="অথবা মূল তথ্য লিখুন" data-en="Or write the key information">অথবা মূল তথ্য লিখুন</label>
+    <textarea id="presInfo" placeholder="প্রেজেন্টেশনে যে মূল বিষয়গুলো থাকবে..."></textarea>
+
     <div id="presOutline"></div>
     <div class="preview" id="presentationPreview"></div>
   </div>
@@ -294,18 +318,35 @@ footer b{color:#fff}
   <div class="panel">
     <h2 data-bn="🎓 স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট" data-en="🎓 Staff Development Training Report">🎓 স্টাফ ডেভেলপমেন্ট ট্রেনিং রিপোর্ট</h2>
     <p class="sub" data-bn="নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট তৈরি করুন।" data-en="Prepare a training report in the fixed 12-section structure.">নির্দিষ্ট ১২ সেকশনের কাঠামোতে প্রশিক্ষণ রিপোর্ট তৈরি করুন।</p>
-    <div class="cols">
+    <div class="gen-hint"><span data-bn="১) ফাইল আপলোড করুন অথবা তথ্য লিখুন" data-en="1) Upload a file or write the information">১) ফাইল আপলোড করুন অথবা তথ্য লিখুন</span> &nbsp;➜&nbsp; <span data-bn="২) 🤖 AI দিয়ে তৈরি করুন চাপুন" data-en="2) Press 🤖 Generate with AI">২) 🤖 AI দিয়ে তৈরি করুন চাপুন</span> &nbsp;➜&nbsp; <span data-bn="৩) ডাউনলোড করুন" data-en="3) Download">৩) ডাউনলোড করুন</span></div>
+    <div class="keynotice"><span data-bn="⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান" data-en="⚠️ To generate with AI, first add your Gemini API key in Settings">⚠️ AI দিয়ে তৈরি করতে আগে সেটিংসে Gemini API key বসান</span><button type="button" class="btn green" onclick="showView('settings')" data-bn="⚙️ সেটিংসে যান" data-en="⚙️ Go to Settings">⚙️ সেটিংসে যান</button></div>
+        <div class="cols gen-cols">
       <div>
         <h3 style="color:var(--green);margin-bottom:10px" data-bn="আদর্শ কাঠামো (১২ সেকশন)" data-en="Standard Structure (12 sections)">আদর্শ কাঠামো (১২ সেকশন)</h3>
         <ol class="structure" id="trainingStructure"></ol>
       </div>
-      <div>
+      <div class="gen-form">
         <label class="f" data-bn="প্রজেক্ট" data-en="Project">প্রজেক্ট</label>
         <input type="text" id="trProject" value="সুশীলন">
         <label class="f" data-bn="স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)" data-en="Staff Development Training Number">স্টাফ ডেভেলপমেন্ট ট্রেনিং নম্বর (কততম)</label>
         <input type="text" id="trNumber" placeholder="যেমন: ৫ম">
         <label class="f" data-bn="প্রশিক্ষণের বিষয়" data-en="Training Topic">প্রশিক্ষণের বিষয়</label>
         <input type="text" id="trTopic" placeholder="প্রশিক্ষণের বিষয় লিখুন">
+        <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
+        <div class="uploadbox">
+          <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
+          <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
+          <input type="file" id="trainingFiles" class="gen-upload" data-kind="training" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('training',this)">
+          <button type="button" class="btn green pickbtn" onclick="document.getElementById('trainingFiles').click()" data-bn="📎 ফাইল বেছে নিন" data-en="📎 Choose files">📎 ফাইল বেছে নিন</button>
+          <ul class="filelist" id="trainingFileList"></ul>
+        </div>
+        <div class="actions top-actions">
+          <button class="btn ai-big" id="trainingAiBtn" onclick="generateAI('training')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
+          <button class="btn green" onclick="makeTrainingDraft()" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
+          <button class="btn" onclick="downloadDoc('trainingPreview','training-report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
+          <button class="btn ghost" onclick="copyPreview('trainingPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
+        </div>
+        <div class="aimsg" id="trainingAiMsg"></div>
         <label class="f" data-bn="তারিখ" data-en="Date">তারিখ</label>
         <input type="date" id="trDate">
         <label class="f" data-bn="সময়" data-en="Time">সময়</label>
@@ -314,13 +355,7 @@ footer b{color:#fff}
         <input type="text" id="trPlace" placeholder="প্রশিক্ষণের স্থান">
         <label class="f" data-bn="অংশগ্রহণকারী" data-en="Participants">অংশগ্রহণকারী</label>
         <input type="text" id="trParticipants" placeholder="যেমন: ২৫ জন (নারী ১২, পুরুষ ১৩)">
-        <label class="f" data-bn="ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)" data-en="Upload files (PDF, Word, Presentation, image, video, audio)">ফাইল আপলোড করুন (PDF, Word, Presentation, ছবি, ভিডিও, অডিও)</label>
-        <div class="uploadbox">
-          <div class="up-title">📎 <span data-bn="তথ্যের ফাইল দিন" data-en="Add information files">তথ্যের ফাইল দিন</span></div>
-          <div class="up-sub" data-bn="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।" data-en="PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), image, video, audio or text files — multiple files allowed. AI will read/listen/watch and analyse them.">PDF, Word (.doc/.docx), Presentation (.ppt/.pptx), ছবি, ভিডিও, অডিও বা টেক্সট ফাইল — একাধিক ফাইল একসাথে দেওয়া যাবে। AI ফাইল পড়ে/শুনে/দেখে বিশ্লেষণ করবে।</div>
-          <input type="file" id="trainingFiles" class="gen-upload" data-kind="training" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,image/*,video/*,audio/*,.txt" onchange="handleUpload('training',this)">
-          <ul class="filelist" id="trainingFileList"></ul>
-        </div>
+
         <label class="f" data-bn="দৈর্ঘ্য" data-en="Length">দৈর্ঘ্য</label>
         <div class="lengths">
           <label><input type="radio" name="trainingLength" value="ছোট (১–৩ পৃষ্ঠা)"><span data-bn="ছোট" data-en="Short">ছোট</span><br>1–3 <span data-bn="পৃষ্ঠা" data-en="pages">পৃষ্ঠা</span></label>
@@ -331,13 +366,7 @@ footer b{color:#fff}
         <select id="trainingLang"><option value="bn" selected>বাংলা</option><option value="en">English</option></select>
         <label class="f" data-bn="প্রশিক্ষণের বিবরণ / তথ্য লিখুন" data-en="Write training details / information">প্রশিক্ষণের বিবরণ / তথ্য লিখুন</label>
         <textarea id="trInfo" placeholder="উদ্দেশ্য, পদ্ধতি, সেশন, প্রতিক্রিয়া, চ্যালেঞ্জ, শিখন..."></textarea>
-<div class="actions">
-          <button class="btn" id="trainingAiBtn" onclick="generateAI('training')" data-bn="🤖 AI দিয়ে তৈরি করুন" data-en="🤖 Generate with AI">🤖 AI দিয়ে তৈরি করুন</button>
-          <button class="btn green" onclick="makeTrainingDraft()" data-bn="খসড়া তৈরি করুন" data-en="Prepare Draft">খসড়া তৈরি করুন</button>
-          <button class="btn" onclick="downloadDoc('trainingPreview','training-report.doc')" data-bn="Word (.doc) ডাউনলোড" data-en="Download Word (.doc)">Word (.doc) ডাউনলোড</button>
-          <button class="btn ghost" onclick="copyPreview('trainingPreview')" data-bn="কপি করুন" data-en="Copy">কপি করুন</button>
-        </div>
-        <div class="aimsg" id="trainingAiMsg"></div>
+
       </div>
     </div>
     <div class="preview" id="trainingPreview"></div>
@@ -377,7 +406,9 @@ footer b{color:#fff}
     <label class="f" data-bn="অথবা এখানে লিখুন" data-en="Or write here">অথবা এখানে লিখুন</label>
     <textarea id="stText" placeholder="রিপোর্ট / কেস স্টাডির বিবরণ এখানে লিখুন..."></textarea>
     <label class="f" data-bn="ফাইল সংযুক্ত করুন (PDF / Word / ছবি — সব মিলিয়ে সর্বোচ্চ 8 MB)" data-en="Attach files (PDF / Word / image — maximum 8 MB total)">ফাইল সংযুক্ত করুন (PDF / Word / ছবি — সব মিলিয়ে সর্বোচ্চ 8 MB)</label>
-    <input type="file" id="stFiles" multiple>
+    <input type="file" id="stFiles" class="hidden-file" multiple onchange="renderStaffFiles()">
+    <button type="button" class="btn green pickbtn" onclick="document.getElementById('stFiles').click()" data-bn="📎 ফাইল বেছে নিন" data-en="📎 Choose files">📎 ফাইল বেছে নিন</button>
+    <ul class="filelist" id="stFileList"></ul>
     <div class="actions">
       <button class="btn green" id="stSubmit" onclick="submitStaff()" style="font-size:17px;padding:14px 36px" data-bn="জমা দিন" data-en="Submit">জমা দিন</button>
     </div>
@@ -728,7 +759,7 @@ function removeUploadFile(kind, idx){
 function renderFileList(kind){
   var ul=document.getElementById(kind+'FileList'); if(!ul) return;
   ul.innerHTML = uploadFiles[kind].map(function(f,i){
-    return '<li><span>📎</span><span class="fname">'+esc(f.name)+'</span><span class="fsize">'+fmtSize(f.size)+'</span>'
+    return '<li><span>✅</span><span class="fname">'+esc(f.name)+'</span><span class="fsize">'+fmtSize(f.size)+'</span>'
       +'<button type="button" onclick="removeUploadFile(\''+kind+'\','+i+')">মুছুন</button></li>';
   }).join('');
 }
@@ -737,7 +768,19 @@ function renderFileList(kind){
 function getGeminiKey(){
   try{ return (localStorage.getItem('prw-gemini-key')||'').trim(); }catch(e){ return ''; }
 }
+function refreshKeyNotices(){
+  var has=!!getGeminiKey();
+  document.querySelectorAll('.keynotice').forEach(function(n){ n.classList.toggle('show', !has); });
+}
+function renderStaffFiles(){
+  var inp=document.getElementById('stFiles'), ul=document.getElementById('stFileList');
+  if(!inp||!ul) return;
+  ul.innerHTML=Array.prototype.slice.call(inp.files||[]).map(function(f){
+    return '<li><span>✅</span><span class="fname">'+esc(f.name)+'</span><span class="fsize">'+fmtSize(f.size)+'</span></li>';
+  }).join('');
+}
 function refreshKeyStatus(){
+  refreshKeyNotices();
   var el=document.getElementById('keyStatus'); if(!el) return;
   var k=getGeminiKey();
   el.textContent = k ? ('✅ API key সংরক্ষণ করা আছে (শেষ ৪ অক্ষর: ••••'+k.slice(-4)+') — আর বসাতে হবে না।')
