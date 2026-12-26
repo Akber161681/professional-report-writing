@@ -166,6 +166,11 @@ body.prw-owner button[data-owner-only]{display:inline-block!important}
 body.prw-owner section[data-owner-only].active{display:block!important}
 body.prw-owner div[data-owner-only]{display:block!important}
 body:not(.prw-owner) .keynotice{display:none!important}
+.onlyme{margin:16px 0;padding:16px 18px;border:2px solid var(--gold);border-radius:14px;background:#fff8e1}
+.onlyme label{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800;color:var(--green);cursor:pointer}
+.onlyme input[type=checkbox]{width:24px;height:24px;accent-color:var(--green);cursor:pointer;flex:none}
+.onlyme .onlyme-state{margin-left:auto;font-size:14px;background:var(--green);color:#fff;border-radius:999px;padding:4px 14px}
+.onlyme p{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
 @media print{body{background:#fff}header.top,footer{display:none}}
 </style>
 </head>
@@ -492,6 +497,10 @@ body:not(.prw-owner) .keynotice{display:none!important}
     <p class="sub" data-bn="AI দিয়ে রিপোর্ট, কেস স্টাডি, প্রেজেন্টেশন ও ট্রেনিং রিপোর্ট তৈরি করতে নিজের ফ্রি Gemini API key একবার বসান।" data-en="Add your free Gemini API key once to generate reports, case studies, presentations and training reports with AI.">AI দিয়ে রিপোর্ট, কেস স্টাডি, প্রেজেন্টেশন ও ট্রেনিং রিপোর্ট তৈরি করতে নিজের ফ্রি Gemini API key একবার বসান।</p>
     <div class="note gold" data-bn="নিরাপত্তা: key শুধু এই ব্রাউজারেই থাকে (localStorage), কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। AI তৈরির সময় key সরাসরি আপনার ব্রাউজার থেকে Google-এ যায়। অন্যের কম্পিউটার/ফোনে key বসাবেন না।" data-en="Security: the key stays only in this browser (localStorage); it is never sent to or stored on any server. During AI generation it goes directly from your browser to Google. Do not enter your key on someone else's device.">নিরাপত্তা: key শুধু এই ব্রাউজারেই থাকে (localStorage), কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। AI তৈরির সময় key সরাসরি আপনার ব্রাউজার থেকে Google-এ যায়। অন্যের কম্পিউটার/ফোনে key বসাবেন না।</div>
     <div class="note" style="margin-top:12px">🔒 এই সেটিংস শুধু মালিকের জন্য। আপনার Gemini key শুধু আপনার এই ব্রাউজারেই (localStorage) থাকে — শেয়ার করা লিংকে বা সাইটের কোডে key থাকে না, তাই লিংক পাওয়া অন্য কেউ আপনার key দেখতে বা ব্যবহার করতে পারবে না। নতুন ব্রাউজার/ফোনে মালিক হিসেবে ঢুকতে লিংকের শেষে <b>?owner=1</b> যোগ করে খুলুন।</div>
+    <div class="onlyme">
+      <label for="onlyForMeToggle"><input type="checkbox" id="onlyForMeToggle" checked onchange="setOnlyForMe(this.checked)"> 🔒 Only for me (key ও সেটিংস শুধু আমি দেখবো, অন্য কেউ দেখবে না) <span class="onlyme-state" id="onlyForMeState">চালু (ON)</span></label>
+      <p>এই অপশন চালু থাকলে main link share করলে অন্যরা Gemini key বা সেটিংস দেখবে না, তাদের কাছে key চাইবেও না। তারা স্টাফ কর্নারে রিপোর্ট জমা দিতে পারবে এবং খসড়া তৈরি ও ডাউনলোড করতে পারবে। AI দিয়ে তৈরি শুধু মালিকের ব্রাউজারেই হবে, কারণ key শুধু সেখানেই থাকে — লিংকে বা সাইটের কোডে key থাকে না। অপশন বন্ধ (OFF) করলে সেটিংস ও key-র নোটিশ সবার জন্য দেখা যাবে।</p>
+    </div>
     <div class="keybox">
       <div id="keyStatus" style="font-weight:700;color:var(--green);margin-bottom:10px"></div>
       <label class="f" data-bn="Gemini API key" data-en="Gemini API key">Gemini API key</label>
@@ -526,6 +535,9 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfQz5WboGoZRdq0eduU2MJU
 
 /* --- Owner access: ?owner=1 or #owner once, then remembered in this browser only --- */
 var PRW_OWNER = false;
+/* --- "Only for me": default ON; key/settings hidden from everyone else --- */
+var PRW_ONLY_FOR_ME = (function(){ try{ return localStorage.getItem('prw-only-for-me')!=='0'; }catch(e){ return true; } })();
+function prwCanSeeSettings(){ return PRW_OWNER || !PRW_ONLY_FOR_ME; }
 (function(){
   try{
     var q = new URLSearchParams(window.location.search);
@@ -534,11 +546,21 @@ var PRW_OWNER = false;
     }
     PRW_OWNER = (function(){ try{ return localStorage.getItem('prw-owner')==='1'; }catch(e){ return false; } })();
   }catch(e){ PRW_OWNER = false; }
-  if(PRW_OWNER && document.body) document.body.classList.add('prw-owner');
+  if(prwCanSeeSettings() && document.body) document.body.classList.add('prw-owner');
 })();
 function applyOwnerVisibility(){
-  if(PRW_OWNER) document.body.classList.add('prw-owner');
+  if(prwCanSeeSettings()) document.body.classList.add('prw-owner');
   else document.body.classList.remove('prw-owner');
+  var t=document.getElementById('onlyForMeToggle');
+  if(t) t.checked=PRW_ONLY_FOR_ME;
+  var st=document.getElementById('onlyForMeState');
+  if(st) st.textContent=PRW_ONLY_FOR_ME?'চালু (ON)':'বন্ধ (OFF)';
+}
+function setOnlyForMe(on){
+  PRW_ONLY_FOR_ME=!!on;
+  try{ localStorage.setItem('prw-only-for-me', PRW_ONLY_FOR_ME?'1':'0'); }catch(e){}
+  applyOwnerVisibility();
+  if(typeof refreshKeyNotices==='function') refreshKeyNotices();
 }
 
 var REPORT_SECTIONS = ['কভার তথ্য','সারসংক্ষেপ','ভূমিকা','কার্যক্রম','অর্জন','চ্যালেঞ্জ','শিখন','সুপারিশ','উপসংহার','সংযুক্তি'];
@@ -574,7 +596,7 @@ renderStructure('trainingStructure', TRAINING_SECTIONS);
 
 applyOwnerVisibility();
 function showView(name){
-  if(name==='settings' && !PRW_OWNER){ name='home'; }
+  if(name==='settings' && !prwCanSeeSettings()){ name='home'; }
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
   var el=document.getElementById('view-'+name); if(el) el.classList.add('active');
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('active', b.dataset.view===name);});
@@ -1544,7 +1566,7 @@ function getGeminiKey(){
 }
 function refreshKeyNotices(){
   var has=!!getGeminiKey();
-  document.querySelectorAll('.keynotice').forEach(function(n){ n.classList.toggle('show', PRW_OWNER && !has); });
+  document.querySelectorAll('.keynotice').forEach(function(n){ n.classList.toggle('show', prwCanSeeSettings() && !has); });
 }
 function renderStaffFiles(){
   var inp=document.getElementById('stFiles'), ul=document.getElementById('stFileList');
@@ -1786,7 +1808,7 @@ async function verifyGeminiKey(){
 function bnNum(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d];});}
 
 async function generateAI(kind){
-  if(!PRW_OWNER){
+  if(PRW_ONLY_FOR_ME && !PRW_OWNER){
     showAiMsg(kind,'err','AI দিয়ে তৈরি করা শুধু মালিকের জন্য। রিপোর্ট জমা দিতে স্টাফ কর্নার ব্যবহার করুন।');
     return;
   }
