@@ -830,7 +830,7 @@ function parseDeck(text,fallbackTitle){
       var j=JSON.parse(t.slice(start,end+1));
       if(j&&Array.isArray(j.slides)&&j.slides.length){
         var theme=j.theme||{};
-        return {title:String(j.title||fallbackTitle||'প্রেজেন্টেশন'),
+        return enforceUniqueCharacters({title:String(j.title||fallbackTitle||'প্রেজেন্টেশন'),
           theme:{primary:cleanHex(theme.primary,'#0b5136'),accent:cleanHex(theme.accent,'#c9a227'),bg:cleanHex(theme.bg,'#f7f5ee')},
           slides:j.slides.slice(0,16).map(function(s){
             return {title:String((s&&s.title)||'স্লাইড'),
@@ -839,7 +839,7 @@ function parseDeck(text,fallbackTitle){
               character:String((s&&s.character)||''),
               imagePrompt:String((s&&s.imagePrompt)||''),
               image:null,panel:true};
-          })};
+          })});
       }
     }catch(e){}
   }
@@ -854,7 +854,7 @@ function parseDeck(text,fallbackTitle){
     if(b&&cur.bullets.length<7)cur.bullets.push(b);
   });
   if(!slides.length)slides=[{title:fallbackTitle||'প্রেজেন্টেশন',bullets:[],notes:'',character:'',imagePrompt:'',image:null,panel:true}];
-  return {title:fallbackTitle||slides[0].title,theme:{primary:'#0b5136',accent:'#c9a227',bg:'#f7f5ee'},slides:slides.slice(0,16)};
+  return enforceUniqueCharacters({title:fallbackTitle||slides[0].title,theme:{primary:'#0b5136',accent:'#c9a227',bg:'#f7f5ee'},slides:slides.slice(0,16)});
 }
 
 /* Character that matches each slide's words — person, nature, place or object */
@@ -875,7 +875,7 @@ var CHARACTER_RULES=[
   [/আয়|জীবিকা|ব্যবসা|বাজার|livelihood|income|business|market/i,'a Bangladeshi woman entrepreneur smiling at her small village shop with products','colourful rural market stall with goods and customers'],
   [/জলবায়ু|খরা|লবণাক্ত|climate|drought|salinity/i,'a Bangladeshi farmer looking over a climate-resilient green field with a pond nearby','coastal village landscape with pond, trees and green crops'],
   [/তথ্য|জরিপ|হাউসহোল্ড|household|survey|data|srsp/i,'a field facilitator with a notebook talking respectfully with a household family at their home','village homestead yard with family members seated together'],
-  [/অর্জন|ফলাফল|সাফল্য|achievement|result|success/i,'smiling Bangladeshi community people celebrating a development achievement together','village community gathering with green trees and warm sunlight'],
+  [/অর্জন|ফলাফল|সাফল্য|achievement|result|success/i,'smiling Bangladeshi women, elders and children celebrating a development achievement together, clapping and holding a harvest basket','village community gathering with green trees and warm sunlight'],
   [/চ্যালেঞ্জ|সমস্যা|challenge|problem/i,'a field facilitator listening carefully to concerned villagers and discussing a solution','village courtyard discussion under a big tree']
 ];
 function deriveCharacter(slide){
@@ -893,42 +893,183 @@ function ensureSlideCharacter(slide){
   }
   return slide;
 }
+
+/* Diverse character pool — no two slides may share the same character */
+var CHARACTER_POOL=[
+  ['an elderly Bangladeshi farmer with a grey beard and a white panjabi, holding a bundle of rice seedlings','golden paddy field at sunrise with homesteads behind','কৃষি ফসল ধান কৃষক farmer crop rice field'],
+  ['a young Bangladeshi woman volunteer in a teal vest and maroon hijab, carrying a notebook and smiling','village path with green trees and homestead fences','যুব ভলান্টিয়ার নারী volunteer youth women'],
+  ['a cheerful Bangladeshi school girl in a blue-and-white uniform with a school bag and books','bright village school yard with a flag pole and big tree','শিক্ষা স্কুল ছাত্রী শিশু school girl education children'],
+  ['a Bangladeshi school boy in a white shirt and navy shorts, raising his hand eagerly in class','colourful rural classroom with a blackboard and maps','শিক্ষা স্কুল ছাত্র শিশু school boy education student'],
+  ['a middle-aged Bangladeshi fisherman in a checked lungi casting a net from a wooden boat','wide river with other boats and green banks at golden hour','নদী নৌকা জেলে মাছ river boat fisherman fish'],
+  ['a smiling Bangladeshi tea-stall owner in a striped shirt pouring tea from a kettle','small rural tea stall with glass jars, benches and villagers chatting','চা দোকান tea stall আলোচনা'],
+  ['a Bangladeshi community health worker in a green sari with a health bag, checking a child growth chart','clean village clinic veranda with mothers and children waiting','স্বাস্থ্য পুষ্টি মা শিশু health nutrition clinic'],
+  ['a Bangladeshi mother in a purple sari holding her toddler and a bowl of nutritious food','homestead courtyard with vegetable garden and chickens','মা শিশু পুষ্টি স্বাস্থ্য mother child nutrition'],
+  ['an elderly Bangladeshi committee chairman with glasses and a cream panjabi, speaking at a meeting table','union parishad office room with committee members listening','সভা কমিটি udmc wdmc smc meeting committee chairman'],
+  ['a young Bangladeshi male youth volunteer in a bright orange t-shirt helping elders carry relief supplies','village road near a cyclone shelter with volunteers at work','যুব ভলান্টিয়ার দুর্যোগ আশ্রয় volunteer youth disaster shelter'],
+  ['a confident Bangladeshi woman entrepreneur in a red-and-gold sari arranging products in her shop','colourful village market stall with fabrics and household goods','নারী ব্যবসা আয় জীবিকা বাজার women entrepreneur market livelihood'],
+  ['a Bangladeshi boatman in a blue shirt rowing a passenger boat with a long oar','calm river crossing with green char land and sky','নৌকা নদী boatman river boat'],
+  ['a Bangladeshi woman teacher in a green-and-white sari teaching children under a big tree','open-air village school under a mango tree with children seated on mats','শিক্ষা স্কুল শিক্ষক শিশু teacher school education'],
+  ['a Bangladeshi woman in a yellow sari planting a tree seedling while her daughter waters it','homestead garden with young trees and a pond','গাছ চারা পরিবেশ নারী tree seedling environment women'],
+  ['a Bangladeshi man in a sky-blue shirt pumping a tube well while children fill water pots','tube-well yard with green trees and earthen pots','পানি টিউবওয়েল বিশুদ্ধ water tube well drinking'],
+  ['a Bangladeshi field facilitator in a navy vest writing notes while talking with an elderly couple at their home','homestead veranda with family members seated together','তথ্য জরিপ হাউসহোল্ড srsp survey household data'],
+  ['a Bangladeshi woman in a magenta sari washing hands with soap beside her son at a handwashing station','clean homestead yard with water container, soap and latrine nearby','স্যানিটেশন হাইজিন হাত ধোয়া sanitation hygiene handwash'],
+  ['a Bangladeshi trainer in a maroon shirt pointing at a flip chart while participants raise hands','bright training room with banners, flip chart and seated participants','প্রশিক্ষণ ট্রেনিং কর্মশালা training workshop']
+];
+function normalizeCharacter(c){
+  return String(c||'').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff ]/g,' ')
+    .replace(/\b(a|an|the|bangladeshi|with|and|in|of|to|at|on)\b/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function isGenericCharacter(c){
+  var n=normalizeCharacter(c);
+  if(!n)return true;
+  return /field facilitator talking warmly|community men women|community people|diverse community|facilitator talking/.test(n);
+}
+function characterKey(c){
+  var n=normalizeCharacter(c);
+  return n.split(' ').filter(Boolean).slice(0,7).join(' ');
+}
+function pickPoolCharacter(slide,used,idx){
+  var text=(((slide&&slide.title)||'')+' '+(((slide&&slide.bullets)||[]).join(' '))).toLowerCase();
+  var best=null,bestScore=0;
+  for(var i=0;i<CHARACTER_POOL.length;i++){
+    if(used[characterKey(CHARACTER_POOL[i][0])])continue;
+    var kws=CHARACTER_POOL[i][2].split(' '),score=0;
+    for(var k=0;k<kws.length;k++)if(kws[k]&&text.indexOf(kws[k].toLowerCase())>=0)score++;
+    if(score>bestScore){bestScore=score;best=CHARACTER_POOL[i];}
+  }
+  if(best&&bestScore>0)return {character:best[0],scene:best[1]};
+  for(var j=0;j<CHARACTER_POOL.length;j++){
+    var cand=CHARACTER_POOL[(idx*3+j)%CHARACTER_POOL.length];
+    if(!used[characterKey(cand[0])])return {character:cand[0],scene:cand[1]};
+  }
+  return {character:'a Bangladeshi community member number '+(idx+1)+' in distinctive clothing doing the slide activity',scene:'a fitting Bangladeshi rural setting for this slide'};
+}
+function enforceUniqueCharacters(deck){
+  if(!deck||!Array.isArray(deck.slides))return deck;
+  var used={};
+  deck.slides.forEach(function(sl,idx){
+    ensureSlideCharacter(sl);
+    if(idx===0){
+      if(isGenericCharacter(sl.character)||used[characterKey(sl.character)]){
+        sl.character='a diverse group of Bangladeshi community people — women in colourful saris, men, elders and children — gathered together representing the whole presentation topic';
+        if(!sl.scene)sl.scene='green rural Bangladesh village with trees, homesteads and the whole community together';
+      }
+    }else{
+      var key=characterKey(sl.character);
+      if(isGenericCharacter(sl.character)||used[key]){
+        var d=deriveCharacter(sl);
+        if(!isGenericCharacter(d.character)&&!used[characterKey(d.character)]){
+          sl.character=d.character;sl.scene=d.scene;sl.imagePrompt='';
+        }else{
+          var pool=pickPoolCharacter(sl,used,idx);
+          sl.character=pool.character;sl.scene=pool.scene;sl.imagePrompt='';
+        }
+      }
+    }
+    /* final safety: still duplicate -> pool */
+    if(used[characterKey(sl.character)]){
+      var p2=pickPoolCharacter(sl,used,idx);
+      sl.character=p2.character;sl.scene=p2.scene;sl.imagePrompt='';
+    }
+    used[characterKey(sl.character)]=true;
+    if(window.console&&console.log)console.log('[slide '+(idx+1)+'] character: '+sl.character);
+  });
+  return deck;
+}
+var SLIDE_CLOTHING=['deep green and gold','maroon and cream','teal and white','mustard yellow and brown','royal blue and white','magenta and gold','orange and navy','purple and silver'];
+var SLIDE_CAMERA=['medium close-up at eye level','wide shot showing the whole setting','three-quarter view from the side','slightly low angle making the character heroic','over-the-shoulder view toward the activity','close portrait with the setting softly behind'];
+var SLIDE_POSE=['actively doing the work with both hands','smiling and talking with the people beside them','pointing toward the key object in the scene','walking forward while carrying the tools of the activity','seated in discussion, gesturing naturally','standing proudly beside the result of the work'];
 function buildSlideImagePrompt(deck,idx){
-  var sl=ensureSlideCharacter(deck.slides[idx]);
+  enforceUniqueCharacters(deck);
+  var sl=deck.slides[idx];
+  var variation=' DISTINCT FROM OTHER SLIDES: this slide\'s character wears '+SLIDE_CLOTHING[idx%SLIDE_CLOTHING.length]+' clothing, '
+    +'is photographed as a '+SLIDE_CAMERA[idx%SLIDE_CAMERA.length]+', '+SLIDE_POSE[idx%SLIDE_POSE.length]+'. '
+    +'Do not reuse the same person, face, age, gender, clothing or setting as any other slide. ';
   var bullets=(sl.bullets||[]).join('; ');
   var scene=sl.imagePrompt||sl.scene||'';
   if(idx===0){
     return 'Hero cover image for a professional NGO presentation titled "'+(deck.title||sl.title)+'". '
       +'MAIN CHARACTERS (must be clearly visible, large, in the foreground): a warm group scene representing the whole topic — '+sl.character+', together with diverse Bangladeshi community people (women, men and children) smiling naturally. '
-      +'Setting: '+(scene||'green rural Bangladesh village')+'. The people are the heart of the image, not tiny background figures. ';
+      +'Setting: '+(scene||'green rural Bangladesh village')+'. The people are the heart of the image, not tiny background figures. '+variation;
   }
   return 'Presentation slide image about "'+sl.title+'"'+(bullets?(' — key points: '+bullets):'')+'. '
     +'MAIN CHARACTER (must be clearly visible, large, in the foreground, matching these exact words): '+sl.character+'. '
     +'Scene matching the slide text: '+(scene||'a fitting Bangladeshi rural/NGO setting for this topic')+'. '
-    +'The character must be doing the activity described in the slide, not standing stiffly. ';
+    +'The character must be doing the activity described in the slide, not standing stiffly. '+variation;
 }
 var IMAGE_STYLE='Beautiful, warm, professional photo-realistic illustration style, consistent across all slides, Bangladeshi rural NGO community-development context, authentic Bangladeshi clothing and faces, '
   +'expressive natural faces, correct human anatomy, natural hands with correct fingers, soft golden daylight, deep green and gold colour accents, '
   +'clean uncluttered composition with the main character large on the right side and breathing space on the left, high detail, 16:9. '
   +'STRICTLY: no text, no words, no letters, no numbers, no watermark, no logo, no distorted or extra fingers, no deformed faces, no ugly or awkward cartoon style, no tiny distant people.';
 
+/* Fallback panels: every slide visibly different — palette, sun, figures, scene element by topic */
+var PANEL_PALETTES=[
+  ['#0b5136','#0e7a52','#c9a227'],['#7a2e0e','#c96a27','#f2c894'],['#0e3a5c','#1b6a8a','#e6c65a'],
+  ['#4a145c','#7a2e8a','#f2a7c3'],['#5c0e2e','#8a1b4a','#e6c65a'],['#145c4a','#27a37a','#ffffff'],
+  ['#3a4a0e','#7a9a27','#f7e6a2'],['#0e5c5c','#27a3a3','#ffe9a8']
+];
+var PANEL_CLOTHES=['#ffffff','#e6c65a','#7fd1ae','#f2a7c3','#8ec9f2','#ffb37f','#d3b8f2','#ffe97f'];
+function panelTopic(deck,idx){
+  var sl=deck.slides[idx]||{};
+  var t=((sl.title||'')+' '+((sl.bullets||[]).join(' '))+' '+(sl.character||'')).toLowerCase();
+  if(/নৌকা|নদী|জেলে|boat|river|fisherman/.test(t))return 'boat';
+  if(/টিউবওয়েল|পানি|water|tube/.test(t))return 'tubewell';
+  if(/স্কুল|শিক্ষা|ছাত্র|school|education|student|teacher/.test(t))return 'school';
+  if(/চা দোকান|tea stall/.test(t))return 'tea';
+  if(/আশ্রয়|ঘর|বাড়ি|shelter|house|home/.test(t))return 'house';
+  if(/কৃষি|ফসল|ধান|মাঠ|farmer|crop|field|rice/.test(t))return 'field';
+  if(/গাছ|চারা|বন|tree|seedling|forest/.test(t))return 'tree';
+  return ['tree','house','field','boat','school','tea','tubewell'][idx%7];
+}
+function panelSceneSvg(topic,accent){
+  if(topic==='tree')return '<g><rect x="52" y="150" width="14" height="78" rx="6" fill="#5c3a1e"/><circle cx="59" cy="118" r="46" fill="#1e9a62"/><circle cx="28" cy="140" r="30" fill="#27b374"/><circle cx="92" cy="140" r="30" fill="#178a52"/></g>';
+  if(topic==='boat')return '<g><path d="M28 228 L128 228 L108 254 L48 254 Z" fill="#7a4a1e"/><rect x="74" y="160" width="7" height="70" fill="#5c3a1e"/><path d="M81 162 L118 220 L81 220 Z" fill="#ffffff" opacity="0.92"/><path d="M18 264 q22-12 44 0 t44 0 t44 0" stroke="#8ec9f2" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
+  if(topic==='house')return '<g><rect x="34" y="168" width="92" height="66" fill="#f7ead2"/><path d="M24 170 L80 124 L136 170 Z" fill="#b84a2e"/><rect x="68" y="196" width="26" height="38" fill="#5c3a1e"/><rect x="44" y="184" width="18" height="18" fill="#8ec9f2"/></g>';
+  if(topic==='tubewell')return '<g><rect x="66" y="150" width="14" height="84" fill="#3a4a52"/><path d="M73 150 q44-16 58 10" stroke="#3a4a52" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M128 162 q4 26-8 40" stroke="#8ec9f2" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M104 234 h44 l-6 26 h-32 Z" fill="'+accent+'"/></g>';
+  if(topic==='school')return '<g><rect x="26" y="160" width="112" height="74" fill="#fff4d6"/><path d="M18 162 L82 118 L146 162 Z" fill="#0e6a4a"/><rect x="70" y="194" width="26" height="40" fill="#5c3a1e"/><rect x="38" y="180" width="20" height="20" fill="#8ec9f2"/><rect x="108" y="180" width="20" height="20" fill="#8ec9f2"/><rect x="79" y="86" width="5" height="36" fill="#ffffff"/><path d="M84 88 h30 l-8 10 8 10 h-30 Z" fill="#1e9a62"/></g>';
+  if(topic==='tea')return '<g><rect x="30" y="176" width="104" height="58" fill="#8a5a2e"/><path d="M22 178 L82 138 L142 178 Z" fill="#c96a27"/><rect x="58" y="198" width="48" height="10" fill="#5c3a1e"/><circle cx="82" cy="188" r="12" fill="#d9d9d9"/><path d="M94 184 q14 2 10 14" stroke="#d9d9d9" stroke-width="6" fill="none"/></g>';
+  /* field */
+  return '<g stroke="#e6c65a" stroke-width="6" stroke-linecap="round"><path d="M20 262 L120 214"/><path d="M20 282 L140 226"/><path d="M44 262 L132 208"/></g><g fill="#27b374"><circle cx="52" cy="238" r="10"/><circle cx="84" cy="226" r="10"/><circle cx="116" cy="214" r="10"/></g>';
+}
+function panelFigureSvg(x,y,scale,cloth,pose){
+  var headR=15*scale,bodyW=42*scale,bodyH=62*scale;
+  var armL=pose%3===0?'M'+(x-bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(-26*scale)+' '+(10*scale)+' '+(-32*scale)+' '+(34*scale)
+    :pose%3===1?'M'+(x-bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(-24*scale)+' '+(-16*scale)+' '+(-30*scale)+' '+(-30*scale)
+    :'M'+(x-bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(-28*scale)+' '+(2*scale)+' '+(-40*scale)+' '+(-6*scale);
+  var armR=pose%3===0?'M'+(x+bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(24*scale)+' '+(-14*scale)+' '+(38*scale)+' '+(-8*scale)
+    :pose%3===1?'M'+(x+bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(26*scale)+' '+(12*scale)+' '+(30*scale)+' '+(34*scale)
+    :'M'+(x+bodyW*0.32)+' '+(y+headR+bodyH*0.35)+' q'+(20*scale)+' '+(-26*scale)+' '+(34*scale)+' '+(-34*scale);
+  return '<g><circle cx="'+x+'" cy="'+y+'" r="'+headR+'" fill="#f2c894"/>'
+    +'<path d="M'+(x-bodyW/2)+' '+(y+headR+bodyH)+' q'+(3*scale)+' '+(-bodyH)+' '+(bodyW/2)+' '+(-bodyH-4*scale)+' q'+(bodyW/2-3*scale)+' '+(4*scale)+' '+(bodyW/2)+' '+(bodyH+4*scale)+' Z" fill="'+cloth+'"/>'
+    +'<path d="'+armL+'" stroke="'+cloth+'" stroke-width="'+(10*scale)+'" fill="none" stroke-linecap="round"/>'
+    +'<path d="'+armR+'" stroke="'+cloth+'" stroke-width="'+(10*scale)+'" fill="none" stroke-linecap="round"/></g>';
+}
 function slidePanelSvg(deck,idx){
-  var th=deck.theme;
+  var pal=PANEL_PALETTES[idx%PANEL_PALETTES.length];
+  var sunX=[330,70,200,330,90,260,150,350][idx%8],sunY=[58,66,48,92,52,60,80,44][idx%8];
+  var figCount=2+(idx%3); /* 2,3,4 figures rotating */
+  var figs='';
+  var baseX=idx%2===0?190:215;
+  for(var i=0;i<figCount;i++){
+    var fx=baseX+(i-(figCount-1)/2)*64;
+    var fy=176+((idx+i)%3)*10-(i===0?8:0);
+    var sc=i===0?1.08:0.88;
+    figs+=panelFigureSvg(Math.round(fx),fy,sc,PANEL_CLOTHES[(idx*2+i)%PANEL_CLOTHES.length],idx+i);
+  }
+  var stars='';
+  for(var k=0;k<5;k++)stars+='<circle cx="'+((40+idx*37+k*67)%370+15)+'" cy="'+(30+((idx*23+k*29)%90))+'" r="'+(3+(k%2))+'"/>';
   return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'
-    +'<defs><linearGradient id="pg'+idx+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+th.primary+'"/><stop offset="1" stop-color="#0e7a52"/></linearGradient></defs>'
+    +'<defs><linearGradient id="pg'+idx+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+pal[0]+'"/><stop offset="1" stop-color="'+pal[1]+'"/></linearGradient></defs>'
     +'<rect width="400" height="300" fill="url(#pg'+idx+')"/>'
-    +'<circle cx="330" cy="58" r="42" fill="'+th.accent+'" opacity="0.9"/>'
-    +'<circle cx="330" cy="58" r="62" fill="none" stroke="'+th.accent+'" stroke-width="3" opacity="0.45"/>'
-    +'<path d="M0 230 Q110 160 220 215 T400 200 V300 H0 Z" fill="#063d2a" opacity="0.55"/>'
-    +'<path d="M0 262 Q140 205 260 248 T400 240 V300 H0 Z" fill="#042e1f" opacity="0.75"/>'
-    +'<g fill="#ffffff" opacity="0.85"><circle cx="60" cy="60" r="4"/><circle cx="120" cy="38" r="3"/><circle cx="200" cy="72" r="4"/><circle cx="262" cy="40" r="3"/><circle cx="90" cy="120" r="3"/></g>'
-    +'<g stroke="#e6c65a" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 215 q10-42 34-58"/><path d="M104 157 q-26-4-38-26"/><path d="M104 157 q4-28 26-40"/></g>'
-    +'<circle cx="104" cy="157" r="9" fill="#e6c65a"/>'
-
-    +'<g><circle cx="168" cy="168" r="17" fill="#f2c894"/><path d="M140 252 q4-62 28-66 q24 4 28 66 Z" fill="#ffffff"/><path d="M150 205 q-30 14-38 38" stroke="#ffffff" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M188 205 q28-16 44-10" stroke="#ffffff" stroke-width="11" fill="none" stroke-linecap="round"/></g>'
-    +'<g><circle cx="238" cy="182" r="15" fill="#e8b07d"/><path d="M214 252 q3-54 24-58 q21 4 24 58 Z" fill="'+th.accent+'"/><path d="M222 214 q-24 10-30 30" stroke="'+th.accent+'" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M254 214 q22-12 34-8" stroke="'+th.accent+'" stroke-width="10" fill="none" stroke-linecap="round"/></g>'
-    +'<g><circle cx="112" cy="190" r="13" fill="#f2c894"/><path d="M92 252 q3-46 20-50 q17 4 20 50 Z" fill="#7fd1ae"/><path d="M100 220 q-18 8-24 24" stroke="#7fd1ae" stroke-width="9" fill="none" stroke-linecap="round"/></g>'
-    +'<rect x="28" y="28" width="64" height="8" rx="4" fill="'+th.accent+'"/>'
+    +'<circle cx="'+sunX+'" cy="'+sunY+'" r="'+(34+(idx%3)*8)+'" fill="'+pal[2]+'" opacity="0.92"/>'
+    +'<circle cx="'+sunX+'" cy="'+sunY+'" r="'+(52+(idx%3)*10)+'" fill="none" stroke="'+pal[2]+'" stroke-width="3" opacity="0.45"/>'
+    +'<path d="M0 '+(222+(idx%4)*6)+' Q110 '+(152+(idx%3)*14)+' 220 208 T400 '+(192+(idx%5)*7)+' V300 H0 Z" fill="#063d2a" opacity="0.5"/>'
+    +'<path d="M0 264 Q140 '+(200+(idx%4)*9)+' 260 246 T400 238 V300 H0 Z" fill="#042e1f" opacity="0.72"/>'
+    +'<g fill="#ffffff" opacity="0.85">'+stars+'</g>'
+    +panelSceneSvg(panelTopic(deck,idx),pal[2])
+    +figs
+    +'<rect x="'+(24+(idx%4)*10)+'" y="26" width="64" height="8" rx="4" fill="'+pal[2]+'"/>'
     +'</svg>';
 }
 function slideVisual(deck,idx,radius){
@@ -968,6 +1109,7 @@ function slideHtml(deck,idx,forPrint){
     +'</div>';
 }
 function renderSlides(deck){
+  enforceUniqueCharacters(deck);
   currentDeck=deck;currentSlide=0;
   var box=document.getElementById('presentationPreview');
   var thumbs=deck.slides.map(function(s,i){
@@ -1009,7 +1151,7 @@ function makeOutline(){
     {title:'শিখন ও সুপারিশ',bullets:['অভিজ্ঞতা থেকে পাওয়া শিখন','আগামীর পরিকল্পনা'],notes:'',image:null,panel:true},
     {title:'ধন্যবাদ',bullets:['প্রশ্ন ও আলোচনা'],notes:'',image:null,panel:true}
   ]};
-  deck.slides.forEach(ensureSlideCharacter);
+  enforceUniqueCharacters(deck);
   renderSlides(deck);
   showAiMsg('presentation','info','স্লাইড রূপরেখা তৈরি হয়েছে। আসল তথ্য দিয়ে সম্পূর্ণ স্লাইড বানাতে ফাইল আপলোড করে "🤖 AI দিয়ে তৈরি করুন" চাপুন, তারপর 📊 PowerPoint (.pptx) ডাউনলোড করুন।');
 }
@@ -1122,21 +1264,62 @@ function pptxEllipse(id,name,x,y,cx,cy,fill){
     +'<a:solidFill><a:srgbClr val="'+hex6(fill)+'"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
     +'<p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody></p:sp>';
 }
-function pptxPanelShapes(nextId,th,x,y,cx,cy){
+function pptxPanelShapes(nextId,th,x,y,cx,cy,deck,idx){
+  idx=idx||0;
+  var pal=(typeof PANEL_PALETTES!=='undefined')?PANEL_PALETTES[idx%PANEL_PALETTES.length]:[th.primary,'#0e7a52',th.accent];
   var id=nextId;
-  var out=pptxRect(id++,'Panel',x,y,cx,cy,th.primary);
-  out+=pptxEllipse(id++,'PanelSun',x+cx-1250000,y+280000,780000,780000,th.accent);
-  out+=pptxEllipse(id++,'PanelHill',x-500000,y+cy-1150000,cx+900000,1500000,'#063d2a');
-  out+=pptxEllipse(id++,'PanelHill2',x+500000,y+cy-800000,cx+700000,1200000,'#042e1f');
-  out+=pptxRect(id++,'PanelBar',x+320000,y+320000,760000,90000,th.accent);
-  /* people silhouettes so fallback panel always has characters */
-  var px=x+cx*0.38,py=y+cy*0.52,ps=Math.min(cx,cy);
-  out+=pptxEllipse(id++,'PersonHead1',px,py,ps*0.13,ps*0.13,'#f2c894');
-  out+=pptxRect(id++,'PersonBody1',px-ps*0.035,py+ps*0.13,ps*0.20,ps*0.30,'#ffffff');
-  out+=pptxEllipse(id++,'PersonHead2',px+ps*0.24,py+ps*0.05,ps*0.11,ps*0.11,'#e8b07d');
-  out+=pptxRect(id++,'PersonBody2',px+ps*0.21,py+ps*0.16,ps*0.17,ps*0.27,th.accent);
-  out+=pptxEllipse(id++,'PersonHead3',px-ps*0.22,py+ps*0.09,ps*0.10,ps*0.10,'#f2c894');
-  out+=pptxRect(id++,'PersonBody3',px-ps*0.245,py+ps*0.19,ps*0.15,ps*0.24,'#7fd1ae');
+  var out=pptxRect(id++,'Panel',x,y,cx,cy,pal[0]);
+  out+=pptxRect(id++,'PanelBand',x,y+cy*0.55,cx,cy*0.45,pal[1]);
+  var sunFrac=[0.78,0.12,0.5,0.82,0.2,0.65,0.35,0.85][idx%8];
+  out+=pptxEllipse(id++,'PanelSun',x+cx*sunFrac,y+cy*0.08,cx*0.17,cx*0.17,pal[2]);
+  out+=pptxEllipse(id++,'PanelHill',x-cx*0.12,y+cy*0.72,cx*1.2,cy*0.42,'#063d2a');
+  out+=pptxEllipse(id++,'PanelHill2',x+cx*0.15,y+cy*0.8,cx*1.05,cy*0.34,'#042e1f');
+  out+=pptxRect(id++,'PanelBar',x+cx*0.08,y+cy*0.08,cx*0.2,cy*0.025,pal[2]);
+  /* scene element by topic */
+  var topic=(deck&&typeof panelTopic==='function')?panelTopic(deck,idx):'tree';
+  var sx=x+cx*0.08,sy=y+cy*0.42,sw=cx*0.3,sh=cy*0.34;
+  if(topic==='tree'){
+    out+=pptxRect(id++,'SceneTrunk',sx+sw*0.42,sy+sh*0.45,sw*0.14,sh*0.55,'#5c3a1e');
+    out+=pptxEllipse(id++,'SceneCanopy',sx,sy,sw,sh*0.62,'#1e9a62');
+    out+=pptxEllipse(id++,'SceneCanopy2',sx+sw*0.35,sy+sh*0.18,sw*0.7,sh*0.5,'#27b374');
+  }else if(topic==='boat'){
+    out+=pptxRect(id++,'SceneHull',sx,sy+sh*0.62,sw,sh*0.2,'#7a4a1e');
+    out+=pptxRect(id++,'SceneMast',sx+sw*0.46,sy,sw*0.06,sh*0.65,'#5c3a1e');
+    out+=pptxEllipse(id++,'SceneSail',sx+sw*0.52,sy+sh*0.05,sw*0.42,sh*0.55,'#ffffff');
+    out+=pptxRect(id++,'SceneWave',sx,sy+sh*0.9,sw,sh*0.07,'#8ec9f2');
+  }else if(topic==='tubewell'){
+    out+=pptxRect(id++,'ScenePipe',sx+sw*0.4,sy,sw*0.13,sh*0.8,'#3a4a52');
+    out+=pptxRect(id++,'SceneSpout',sx+sw*0.4,sy,sw*0.5,sh*0.12,'#3a4a52');
+    out+=pptxRect(id++,'SceneWater',sx+sw*0.8,sy+sh*0.12,sw*0.07,sh*0.45,'#8ec9f2');
+    out+=pptxRect(id++,'ScenePot',sx+sw*0.62,sy+sh*0.72,sw*0.42,sh*0.26,pal[2]);
+  }else if(topic==='school'){
+    out+=pptxRect(id++,'SceneSchool',sx,sy+sh*0.3,sw,sh*0.7,'#fff4d6');
+    out+=pptxRect(id++,'SceneRoof',sx-sw*0.06,sy+sh*0.16,sw*1.12,sh*0.16,'#0e6a4a');
+    out+=pptxRect(id++,'SceneDoor',sx+sw*0.4,sy+sh*0.58,sw*0.2,sh*0.42,'#5c3a1e');
+    out+=pptxRect(id++,'SceneFlag',sx+sw*0.48,sy-sh*0.12,sw*0.3,sh*0.14,'#1e9a62');
+  }else if(topic==='tea'){
+    out+=pptxRect(id++,'SceneStall',sx,sy+sh*0.38,sw,sh*0.62,'#8a5a2e');
+    out+=pptxRect(id++,'SceneAwning',sx-sw*0.06,sy+sh*0.2,sw*1.12,sh*0.18,'#c96a27');
+    out+=pptxEllipse(id++,'SceneKettle',sx+sw*0.36,sy+sh*0.48,sw*0.28,sh*0.28,'#d9d9d9');
+  }else if(topic==='field'){
+    for(var r=0;r<3;r++)out+=pptxRect(id++,'SceneRow'+r,sx,sy+sh*(0.55+r*0.16),sw*(1-r*0.14),sh*0.07,'#e6c65a');
+    for(var c=0;c<3;c++)out+=pptxEllipse(id++,'SceneCrop'+c,sx+sw*(0.12+c*0.3),sy+sh*0.34,sw*0.18,sh*0.2,'#27b374');
+  }else{ /* house */
+    out+=pptxRect(id++,'SceneHouse',sx,sy+sh*0.34,sw,sh*0.66,'#f7ead2');
+    out+=pptxRect(id++,'SceneRoof',sx-sw*0.06,sy+sh*0.18,sw*1.12,sh*0.18,'#b84a2e');
+    out+=pptxRect(id++,'SceneDoor',sx+sw*0.4,sy+sh*0.6,sw*0.2,sh*0.4,'#5c3a1e');
+  }
+  /* people: count, colours and positions vary per slide */
+  var figCount=2+(idx%3);
+  var ps=Math.min(cx,cy);
+  for(var i=0;i<figCount;i++){
+    var fx=x+cx*(0.48+(i-(figCount-1)/2)*0.17);
+    var fy=y+cy*(0.52+((idx+i)%3)*0.035-(i===0?0.03:0));
+    var cloth=PANEL_CLOTHES[(idx*2+i)%PANEL_CLOTHES.length];
+    var hs=ps*(i===0?0.125:0.105);
+    out+=pptxEllipse(id++,'PersonHead'+i,fx,fy,hs,hs,i%2?'#e8b07d':'#f2c894');
+    out+=pptxRect(id++,'PersonBody'+i,fx-hs*0.22,fy+hs,hs*1.45,ps*0.27,cloth);
+  }
   return {xml:out,nextId:id};
 }
 function pptxSlideXml(deck,idx){
@@ -1147,7 +1330,7 @@ function pptxSlideXml(deck,idx){
       shapes+=pptxPic(id++,'TitleImage',0,0,W,H,s.imageRelId);
       shapes+=pptxRect(id++,'TitleShade',0,0,7800000,H,'#042e1f');
     }else{
-      var tp=pptxPanelShapes(id,th,0,0,W,H);shapes+=tp.xml;id=tp.nextId;
+      var tp=pptxPanelShapes(id,th,0,0,W,H,deck,idx);shapes+=tp.xml;id=tp.nextId;
       shapes+=pptxRect(id++,'TitleShade',0,0,7800000,H,'#063d2a');
     }
     shapes+=pptxRect(id++,'GoldBar',0,H-140000,W,140000,th.accent);
@@ -1165,7 +1348,7 @@ function pptxSlideXml(deck,idx){
     if(hasImg){
       shapes+=pptxPic(id++,'SlideImage',7450000,1650000,4050000,4050000,s.imageRelId);
     }else{
-      var cp=pptxPanelShapes(id,th,7450000,1650000,4050000,4050000);shapes+=cp.xml;id=cp.nextId;
+      var cp=pptxPanelShapes(id,th,7450000,1650000,4050000,4050000,deck,idx);shapes+=cp.xml;id=cp.nextId;
     }
     shapes+=pptxTextBox(id++,'Bullets',800000,1750000,6250000,4200000,
       (s.bullets.length?s.bullets:['']).map(function(b){return {t:b,sz:2200,color:'#17251e',bullet:true,bulletColor:th.accent,spcAft:900};}));
@@ -1600,7 +1783,7 @@ function aiPrompt(kind){
   /* presentation */
   return common+'প্রেজেন্টেশন তৈরি করো। কোনো নির্দিষ্ট স্লাইড কাঠামো চাপিয়ে দেওয়া হয়নি — আপলোড করা ডকুমেন্ট/তথ্য নিজে বিশ্লেষণ করে তুমিই ঠিক করো ৬ থেকে ১২টি স্লাইডের মধ্যে কয়টি লাগবে, কোন স্লাইডে কোন তথ্য যাবে এবং কোন রং/থিম পেশাদার ও সুন্দর হবে। '
     +'আউটপুটে শুধুমাত্র নিচের আকারের বৈধ JSON দাও, JSON-এর বাইরে কোনো লেখা, ব্যাখ্যা বা code fence দেবে না:\n'
-    +'{"title":"প্রেজেন্টেশনের শিরোনাম","theme":{"primary":"#0b5136","accent":"#c9a227","bg":"#f7f5ee"},"slides":[{"title":"স্লাইডের শিরোনাম","bullets":["সংক্ষিপ্ত বুলেট ১","বুলেট ২"],"notes":"বক্তার নোট","character":"English: main character/subject matching THIS slide words","imagePrompt":"English scene with that character doing the slide activity, no text in image"}]}\n'+'সবচেয়ে গুরুত্বপূর্ণ: প্রতিটি স্লাইডে character দাও — ওই স্লাইডের লেখা/কথার সাথে ঠিক মিলিয়ে কোন ক্যারেক্টার বা বিষয় যাবে তুমি নিজে ঠিক করো। যেমন প্রশিক্ষণের স্লাইডে প্রশিক্ষক ও অংশগ্রহণকারী, পানির স্লাইডে টিউবওয়েলের পাশে নারী, কৃষির স্লাইডে মাঠে কৃষক, সভার স্লাইডে কমিটির মানুষের সাথে ফ্যাসিলিটেটর, নদীর স্লাইডে নৌকায় জেলে, গাছের স্লাইডে চারা লাগানো মানুষ — মানুষ, গাছপালা, স্থান বা জড়বস্তু, যেটা ওই কথার সাথে যায় সেটাই। imagePrompt-এ ওই character-কে বড় করে সামনে রেখে স্লাইডের কাজটি করতে দেখাও, সুন্দর ও প্রফেশনালভাবে, কোনো বিধিকিস্তি/বিকৃত ছবি নয়, ছবিতে কোনো লেখা থাকবে না। প্রথম স্লাইডের character হবে পুরো প্রেজেন্টেশনের বিষয় বোঝানো মানুষের দল। '
+    +'{"title":"প্রেজেন্টেশনের শিরোনাম","theme":{"primary":"#0b5136","accent":"#c9a227","bg":"#f7f5ee"},"slides":[{"title":"স্লাইডের শিরোনাম","bullets":["সংক্ষিপ্ত বুলেট ১","বুলেট ২"],"notes":"বক্তার নোট","character":"English: main character/subject matching THIS slide words","imagePrompt":"English scene with that character doing the slide activity, no text in image"}]}\n'+'সবচেয়ে গুরুত্বপূর্ণ: প্রতিটি স্লাইডে character দাও — ওই স্লাইডের লেখা/কথার সাথে ঠিক মিলিয়ে কোন ক্যারেক্টার বা বিষয় যাবে তুমি নিজে ঠিক করো। যেমন প্রশিক্ষণের স্লাইডে প্রশিক্ষক ও অংশগ্রহণকারী, পানির স্লাইডে টিউবওয়েলের পাশে নারী, কৃষির স্লাইডে মাঠে কৃষক, সভার স্লাইডে কমিটির মানুষের সাথে ফ্যাসিলিটেটর, নদীর স্লাইডে নৌকায় জেলে, গাছের স্লাইডে চারা লাগানো মানুষ — মানুষ, গাছপালা, স্থান বা জড়বস্তু, যেটা ওই কথার সাথে যায় সেটাই। imagePrompt-এ ওই character-কে বড় করে সামনে রেখে স্লাইডের কাজটি করতে দেখাও, সুন্দর ও প্রফেশনালভাবে, কোনো বিধিকিস্তি/বিকৃত ছবি নয়, ছবিতে কোনো লেখা থাকবে না। প্রথম স্লাইডের character হবে পুরো প্রেজেন্টেশনের বিষয় বোঝানো মানুষের দল। প্রতিটি স্লাইডে আলাদা character — একই মানুষ/একই character দুই স্লাইডে নয়; বয়স, লিঙ্গ, পেশা, পোশাক, জায়গা বদলাও স্লাইডের লেখা অনুযায়ী। character ফিল্ড প্রতিটি স্লাইডে অবশ্যই অনন্য (unique) হতে হবে — কোনো দুই স্লাইডের character একই লেখা যাবে না। '
     +'প্রথম স্লাইড হবে শিরোনাম স্লাইড। প্রতিটি content স্লাইডে ৩-৬টি সংক্ষিপ্ত বুলেট রাখো, লম্বা অনুচ্ছেদ নয়। theme-এর রং বিষয় অনুযায়ী পেশাদারভাবে বেছে নাও (primary গাঢ় রং, accent উজ্জ্বল, bg হালকা)।'
     +'\nশিরোনাম: '+(val('presTitle')||'(তথ্য থেকে উপযুক্ত শিরোনাম দাও)')
     +'\nলিখিত তথ্য:\n'+(val('presInfo')||'(নেই — আপলোড করা ফাইল থেকে নাও)');
@@ -1702,7 +1885,7 @@ async function callGeminiImage(key,prompt){
         body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
           generationConfig:{responseModalities:['IMAGE']}})
       });
-    }catch(netErr){return {ok:false,errorText:'সংযোগ সমস্যা'};}
+    }catch(netErr){return {ok:false,reason:'ইন্টারনেট সংযোগ সমস্যা',errorText:'সংযোগ সমস্যা'};}
     try{data=await res.json();}catch(e){data=null;}
     if(res.ok){
       var parts=[];
@@ -1711,29 +1894,35 @@ async function callGeminiImage(key,prompt){
         var inline=parts[k].inlineData||parts[k].inline_data;
         if(inline&&inline.data)return {ok:true,image:{mime:inline.mimeType||inline.mime_type||'image/png',data:inline.data},model:IMAGE_MODELS[i]};
       }
-      return {ok:false,errorText:'ছবি ফেরত আসেনি'};
+      return {ok:false,reason:'AI ছবি ফেরত দেয়নি',errorText:'ছবি ফেরত আসেনি'};
     }
     var g=googleErrorParts(res.status,data);
-    lastErr={ok:false,errorText:banglaGoogleError(g)};
+    var reasonBn=(res.status===429||g.status==='RESOURCE_EXHAUSTED')?'আজকের ফ্রি ছবি তৈরির সীমা (quota) শেষ'
+      :isModelError(g)?'ছবি তৈরির মডেল এই key-তে পাওয়া যাচ্ছে না'
+      :(res.status===403||g.status==='PERMISSION_DENIED')?'এই API key দিয়ে ছবি তৈরির অনুমতি নেই'
+      :(res.status===400&&/key/i.test(g.message||''))?'API key গ্রহণ করা হয়নি'
+      :'Google ছবি তৈরি করতে পারেনি (HTTP '+res.status+')';
+    lastErr={ok:false,reason:reasonBn,errorText:banglaGoogleError(g)};
     if(isModelError(g)&&i<IMAGE_MODELS.length-1)continue;
     return lastErr;
   }
-  return lastErr||{ok:false,errorText:'ছবি তৈরি করা যায়নি'};
+  return lastErr||{ok:false,reason:'ছবি তৈরি করা যায়নি',errorText:'ছবি তৈরি করা যায়নি'};
 }
 async function generateSlideImages(key,deck){
+  enforceUniqueCharacters(deck);
   var targets=[0];
   for(var i=1;i<deck.slides.length&&targets.length<6;i++)targets.push(i);
-  var done=0,failed=0;
+  var done=0,failed=0,reasons=[];
   for(var t=0;t<targets.length;t++){
     var idx=targets[t],sl=deck.slides[idx];
     showAiMsg('presentation','info','🎨 স্লাইডের ছবি তৈরি হচ্ছে '+bnNum(t+1)+'/'+bnNum(targets.length)+'... অপেক্ষা করুন।');
     var prompt=buildSlideImagePrompt(deck,idx)+IMAGE_STYLE;
     var r=await callGeminiImage(key,prompt);
     if(r.ok&&r.image){sl.image=r.image;sl.panel=false;done++;}
-    else{sl.image=null;sl.panel=true;failed++;}
+    else{sl.image=null;sl.panel=true;failed++;if(r.reason&&reasons.indexOf(r.reason)<0)reasons.push(r.reason);}
     if(currentDeck===deck)goSlide(currentSlide);
   }
-  return {done:done,failed:failed,total:targets.length};
+  return {done:done,failed:failed,total:targets.length,reasons:reasons};
 }
 
 async function generateAI(kind){
@@ -1812,9 +2001,10 @@ async function generateAI(kind){
       showAiMsg(kind,'info','🎨 স্লাইড তৈরি হয়েছে, এখন ছবি তৈরি হচ্ছে...');
       var imgResult=await generateSlideImages(key,deck);
       renderSlides(deck);
+      var imgReason=(imgResult.reasons&&imgResult.reasons.length)?imgResult.reasons.join('; '):'quota/মডেল সীমা';
       imageNote=imgResult.done>0
-        ?' '+bnNum(imgResult.done)+'টি স্লাইডে AI-তৈরি ছবি বসেছে'+(imgResult.failed>0?', বাকিগুলোতে ডিজাইন করা রঙিন প্যানেল আছে।':'।')
-        :' এইবার AI ছবি তৈরি করা যায়নি (quota/মডেল সীমা), তাই প্রতিটি স্লাইডে ডিজাইন করা রঙিন প্যানেল বসানো হয়েছে — স্লাইড শুধু লেখা নয়।';
+        ?' '+bnNum(imgResult.done)+'টি স্লাইডে AI-তৈরি ছবি বসেছে — প্রতিটি স্লাইডে আলাদা character, স্লাইডের লেখা অনুযায়ী।'+(imgResult.failed>0?' বাকি '+bnNum(imgResult.failed)+'টি স্লাইডে AI ছবি তৈরি করা যায়নি (কারণ: '+imgReason+'), তাই সেগুলোতে আলাদা আলাদা ডিজাইন করা রঙিন প্যানেল বসানো হয়েছে।':'')
+        :' ⚠️ এইবার AI ছবি তৈরি করা যায়নি — কারণ: '+imgReason+'। তাই প্রতিটি স্লাইডে আলাদা আলাদা ডিজাইন করা রঙিন প্যানেল (আলাদা রং, আলাদা দৃশ্য, আলাদা মানুষ) বসানো হয়েছে, যাতে কোনো দুই স্লাইড একই রকম না লাগে। পরে আবার চেষ্টা করলে AI ছবি আসতে পারে।';
     }else{
       var titleEl={report:val('reportTitle'),case:val('caseTitle'),training:val('trTopic')}[kind];
       var firstHead=out.match(/^#{1,2}\s+(.+)$/m);
